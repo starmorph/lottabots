@@ -1,0 +1,113 @@
+.modal.bot-settings-modal {
+  --settings-gutter: 24px;
+  --settings-section-gap: 20px;
+  width: min(780px, calc(100vw - 32px));
+  height: 640px;
+  max-height: calc(100dvh - 48px);
+  overflow: hidden;
+}
+.modal.bot-settings-modal:has(.bot-settings-nav) { background: linear-gradient(to right, color-mix(in srgb, var(--bg-secondary) 80%, var(--selection)) 172px, var(--bg) 172px); }
+.modal.bot-settings-modal[open] { display: flex; flex-direction: column; }
+.modal.bot-settings-modal > div:first-child { flex: 0 0 auto; padding: 20px 24px 12px 20px; border-bottom: 0; }
+.modal.bot-settings-modal h2 { font-size: 20px; overflow-wrap: anywhere; }
+.modal.bot-settings-modal > div:nth-child(2) { flex: 1; min-height: 0; padding: 0; display: flex; overflow: hidden; }
+.bot-settings-form { display: flex; flex-direction: column; min-height: 0; width: 100%; }
+.bot-settings-body { display: grid; grid-template-columns: 172px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); flex: 1; min-height: 0; }
+.bot-settings-simple { grid-template-columns: minmax(0, 1fr); }
+.bot-settings-nav { display: flex; flex-direction: column; gap: 4px; min-height: 0; overflow-y: auto; margin: 0; padding: 8px 8px 16px; }
+.bot-settings-nav button { display: flex; align-items: center; gap: 8px; text-align: left; padding: 10px 12px; border-radius: var(--radius-control); font-size: 14px; color: var(--text-secondary); }
+.bot-settings-nav button svg { flex-shrink: 0; }
+.bot-settings-nav button:hover { background: var(--selection); color: var(--text); }
+.bot-settings-nav button[aria-current] { background: var(--selection); color: var(--text); font-weight: 600; }
+.bot-settings-nav button:last-child { margin-top: 12px; }
+.bot-settings-panel { min-height: 0; min-width: 0; overflow-y: auto; scrollbar-gutter: stable; overscroll-behavior: contain; padding: 24px var(--settings-gutter); display: flex; flex-direction: column; gap: var(--settings-section-gap); }
+/* Keep endpoint controls readable while content fades under the fixed header/footer. */
+.bot-settings-panel { mask-image: linear-gradient(to bottom, transparent, #000 16px, #000 calc(100% - 16px), transparent); }
+@media (forced-colors: active) { .bot-settings-panel { mask-image: none; } }
+.bot-settings-simple .bot-settings-panel { width: 100%; max-width: 580px; justify-self: center; }
+.bot-settings-panel > * { flex-shrink: 0; }
+.bot-template-picker { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.bot-template-picker legend { padding: 0; font-size: 14px; font-weight: 500; margin-bottom: 8px; }
+.bot-template-picker legend span { font-weight: 400; color: var(--text-secondary); }
+.bot-template-picker > p { font-size: 12px; line-height: 1.5; color: var(--text-secondary); }
+.bot-template-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.bot-template-option { display: flex; align-items: flex-start; gap: 10px; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-surface); background: var(--bg); text-align: left; }
+.bot-template-option[data-audience="company"] { grid-column: 1 / -1; }
+.bot-template-option:hover:not(:disabled) { background: var(--bg-secondary); }
+.bot-template-option[aria-pressed="true"] { background: var(--selection); border-color: var(--text-secondary); }
+.bot-template-option:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.bot-template-option:disabled { opacity: .6; }
+.bot-template-option > span { flex: 1; min-width: 0; }
+.bot-template-option strong { display: block; font-size: 14px; line-height: 1.4; font-weight: 500; }
+.bot-template-audience { display: block; margin-bottom: 4px; font-size: 10px; line-height: 1.4; color: var(--text-secondary); }
+.bot-template-description { display: block; margin-top: 5px; font-size: 12px; line-height: 1.5; color: var(--text-secondary); }
+.bot-template-picker > .bot-template-note { font-size: 11px; }
+.bot-template-sharing { display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; background: var(--bg-secondary); border-radius: var(--radius-surface); }
+.bot-template-sharing svg { flex-shrink: 0; margin-top: 2px; }
+.bot-template-sharing strong { font-weight: 500; color: var(--text); }
+@media (max-width: 420px) { .bot-template-grid { grid-template-columns: minmax(0,1fr); } }
+.bot-settings-identity { display: flex; gap: 16px; align-items: flex-end; }
+.bot-settings-identity .field { flex: 1; min-width: 0; }
+.bot-settings-avatar { position: relative; display: grid; place-items: center; width: 64px; height: 64px; flex-shrink: 0; border-radius: 12px; background: var(--bg-secondary); }
+.bot-settings-avatar:hover { background: var(--selection); }
+.bot-settings-avatar .pixel-avatar { width: 48px; height: 48px; }
+.bot-settings-avatar-edit { position: absolute; right: -3px; bottom: -3px; display: grid; place-items: center; width: 22px; height: 22px; border: 3px solid var(--bg); border-radius: 50%; background: var(--selection); color: var(--text-secondary); }
+.bot-settings-panel textarea { min-height: 170px; resize: vertical; }
+/* Instructions take whatever height the General panel has left. */
+.bot-settings-panel > .bot-settings-instructions { flex: 1 0 auto; }
+.bot-settings-instructions textarea { flex: 1; resize: none; }
+.bot-settings-section-heading h3 { margin: 0 0 6px; font: 400 20px/1.3 var(--font-brand); }
+.bot-settings-section-heading p, .bot-settings-connections p { font-size: 13px; line-height: 1.5; color: var(--text-secondary); }
+.bot-settings-setup { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.bot-settings-footer { flex: 0 0 auto; min-width: 0; padding: 20px var(--settings-gutter); }
+.bot-settings-form:has(.bot-settings-nav) > .bot-settings-footer { margin-left: 172px; }
+.bot-settings-footer > div { flex-wrap: wrap; }
+.bot-settings-footer p { flex: 1; min-width: min(100%, 180px); overflow-wrap: anywhere; }
+.bot-settings-footer .button { flex-shrink: 0; }
+.bot-settings-footer > .error { margin-bottom: 12px; max-height: 72px; overflow-y: auto; }
+.bot-tool-groups { display: flex; flex-direction: column; gap: var(--settings-section-gap); }
+.bot-tool-groups fieldset { min-width: 0; }
+.bot-tool-groups legend { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; }
+.bot-tool-group-title { display: flex; align-items: center; gap: 8px; }
+.bot-tool-row { display: flex; align-items: flex-start; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--border); cursor: pointer; }
+.bot-tool-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.bot-tool-row input { width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; accent-color: var(--text); }
+.bot-tool-label { display: block; font-size: 14px; }
+.bot-tool-label small { display: block; font-size: 11px; color: var(--text-secondary); }
+.bot-tool-description { display: block; font-size: 12px; line-height: 1.5; color: var(--text-secondary); margin-top: 2px; }
+.bot-settings-connections { border-top: 1px solid var(--border); padding-top: 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.bot-settings-connections h4 { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+.bot-settings-back { display: none; }
+/* Phones: a full-screen sheet that drills in, like Settings. The section list is one screen and
+   each section the next, with a back button in the header. Only the section scrolls. */
+@media (max-width: 600px) {
+  .modal.bot-settings-modal { --settings-gutter: 20px; width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; }
+  .modal.bot-settings-modal:has(.bot-settings-nav) { background: var(--bg); }
+  .modal.bot-settings-modal > div:first-child { align-items: center; padding: 12px 12px 12px 20px; padding-top: max(12px, env(safe-area-inset-top)); border-bottom: 1px solid var(--border); }
+  .bot-settings-back { display: inline-flex; width: 36px; height: 36px; margin-left: -10px; }
+  .bot-settings-body { display: flex; flex-direction: column; }
+  .bot-settings-form[data-view=menu] .bot-settings-panel, .bot-settings-form[data-view=menu] .bot-settings-footer, .bot-settings-form[data-view=section] .bot-settings-nav { display: none; }
+  .bot-settings-nav { flex: 1; padding: 12px 12px max(16px, env(safe-area-inset-bottom)); }
+  .bot-settings-nav button { min-height: 48px; font-size: 15px; gap: 12px; }
+  .bot-settings-nav button[aria-current] { background: transparent; font-weight: 400; }
+  .bot-settings-nav button:last-child { margin-top: 0; }
+  .bot-settings-panel { flex: 1; padding: 20px var(--settings-gutter); mask-image: none; }
+  .bot-settings-footer { padding: 12px var(--settings-gutter) max(12px, env(safe-area-inset-bottom)); border-top: 1px solid var(--border); }
+  .bot-settings-footer-close:not(:has(.error)) { display: none; }
+  .bot-settings-footer-close > div > .button { display: none; }
+  .bot-settings-form:has(.bot-settings-nav) > .bot-settings-footer { margin-left: 0; }
+}
+
+.bot-tool-icon{flex-shrink:0;margin-top:2px;color:var(--text-secondary)}
+
+.bot-settings-panel > .multiplayer-settings { gap: var(--settings-section-gap); }
+
+/* Desktop: the title sits above the section list instead of in a full-width header band. The panel
+   starts below the close button so scrolled content never slides underneath it. */
+@media (min-width: 601px) {
+  .modal.bot-settings-modal:has(.bot-settings-nav) { width: min(920px, calc(100vw - 32px)); height: min(720px, calc(100dvh - 48px)); }
+  .modal.bot-settings-modal:has(.bot-settings-nav) > div:first-child { position: absolute; inset: 0 0 auto 0; z-index: 2; padding: 16px 16px 0 20px; pointer-events: none; }
+  .modal.bot-settings-modal:has(.bot-settings-nav) > div:first-child button { pointer-events: auto; }
+  .modal.bot-settings-modal:has(.bot-settings-nav) .bot-settings-nav { padding-top: 60px; }
+  .modal.bot-settings-modal:has(.bot-settings-nav) .bot-settings-panel { margin-top: 56px; padding-top: 4px; }
+}

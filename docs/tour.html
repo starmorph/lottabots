@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>LottaBots · Product tour</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font:16px/1.55 system-ui,sans-serif;background:#14141c;color:#f8f6ff;--muted:#bbb8cc;--lilac:#ccb3ff}
+body{margin:0;padding:clamp(18px,4vw,70px);min-height:100svh;display:grid;align-content:center}
+main{width:min(1480px,100%);min-width:0;margin:auto}
+header,nav,footer,.steps{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin-bottom:clamp(24px,6vh,80px)}
+h1{font-size:21px;font-weight:650;letter-spacing:-.04em;white-space:nowrap;margin:0;display:flex;gap:9px;align-items:center}
+h1 img{width:30px}
+.meta,small{font:500 13px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--lilac)}
+article{display:none;align-items:center;gap:clamp(24px,5vw,84px);grid-template-columns: minmax(230px,1fr) minmax(0,2.4fr)}
+article:target,main:not(:has(article:target)) article:first-of-type{display:grid}
+h2{font-size:clamp(30px,3.4vw,54px);font-weight:550;letter-spacing:-.045em;line-height:1.04;margin:16px 0 20px;text-wrap:balance}
+p{margin:0;color:var(--muted);max-width:38ch;text-wrap:pretty;font-size:clamp(16px,1.3vw,20px)}
+p strong{color:inherit;font-weight:650}
+figure{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);margin:0;height:clamp(410px,44vw,66vh);background:radial-gradient(ellipse at 60% 45%,#443567,transparent 83%),radial-gradient(#393343 1px,transparent 1px) 0 0/19px 19px,#1c1b27;border-radius:20px;align-items:center;justify-items:center;overflow:hidden;padding:clamp(16px,2.8vw,50px)}
+figure img{display:block;object-fit:contain;max-height:100%;max-width:100%;min-height:0;border-radius:10px;box-shadow:0 12px 42px #0e0a1f66}
+nav{flex-wrap:wrap;margin-top:32px;justify-content:flex-start}
+a{color:inherit;text-decoration:none}
+nav a,.steps a{padding:10px 12px;border-radius:8px;font-size:14px;white-space:nowrap}
+nav a{background:var(--lilac);color:#191623;font-weight:600}
+nav .back{color:white;background:#2c293a}
+footer{padding-top:24px;margin-top:clamp(20px,5vh,72px);border-top:1px solid #ffffff25;flex-wrap:wrap}
+footer span{font-size:13px;color:var(--muted)}
+.steps{flex-wrap:wrap;justify-content:flex-start;gap:3px}
+.steps a{color:var(--muted)}
+a:hover{filter:brightness(1.16)}
+a:focus-visible{outline:3px solid #a1e5d0;outline-offset:4px}
+.steps a:hover,
+main:not(:has(article:target)) .step:first-child,
+main:has(#setup:target) a[href="#setup"].step,
+main:has(#connect:target) a[href="#connect"].step,
+main:has(#default:target) a[href="#default"].step,
+main:has(#chat:target) a[href="#chat"].step,
+main:has(#phone:target) a[href="#phone"].step,
+main:has(#team:target) a[href="#team"].step,
+main:has(#bot:target) a[href="#bot"].step,
+main:has(#model:target) a[href="#model"].step,
+main:has(#tools:target) a[href="#tools"].step,
+main:has(#invite:target) a[href="#invite"].step{color:#fff;background:#302d40}
+@media(prefers-reduced-motion:no-preference){figure img{animation:enter .35s ease-out both}@keyframes enter{from{transform:translateY(8px);opacity:.1}to{transform:none;opacity:1}}}
+@media(max-width:800px){body{display:block}article{grid-template-columns:1fr;gap:22px}figure{height:auto;min-height:180px;grid-template-rows:auto}figure img{max-height:50svh}h2{font-size:32px;margin:10px 0}p{max-width:52ch}nav{margin-top:16px}.steps a{padding:8px}article{scroll-margin:78px}header{margin-bottom:22px}.meta{font-size:11px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1><img src="../public/assets/brand/pixel-bot-logo.svg" alt="">LottaBots</h1><span class="meta">Product tour</span></header>
+<article id="setup" tabindex="-1">
+ <div>
+  <small>01 / 10</small>
+  <h2>Set up your team.</h2>
+  <p>After deployment, open <strong>render-bots-team → Environment</strong> in Render and copy <strong>SETUP_CODE</strong>. Enter it in <strong>render-bots-app</strong>, name your team and save your personal sign-in key.</p>
+  <nav><a href="#connect">Choose a provider →</a></nav>
+ </div>
+ <figure><img src="media/claim.png" alt="The owner enters the setup code, team name and their own name."></figure>
+</article>
+<article id="connect" tabindex="-1">
+ <div>
+  <small>02 / 10</small>
+  <h2>Connect a provider.</h2>
+  <p>Open <strong>Team settings → Model providers</strong>. Choose a provider your team already uses and follow the prompts to connect it. You can add more providers later.</p>
+  <nav><a class="back" href="#setup">Back</a><a href="#default">Choose a model →</a></nav>
+ </div>
+ <figure><img src="media/install.png" alt="The provider picker shows four options and a link to skip setup."></figure>
+</article>
+<article id="default" tabindex="-1">
+ <div>
+  <small>03 / 10</small>
+  <h2>Enable bot replies.</h2>
+  <p>Choose a model as the <strong>Team default</strong>. Review the usage charges and select <strong>Finish setup</strong>. Your teammates can now run bots and choose different models for them.</p>
+  <nav><a class="back" href="#connect">Back</a><a href="#chat">Try a first chat →</a></nav>
+ </div>
+ <figure><img src="media/enable-tasks.png" alt="An example team default and the Finish setup button."></figure>
+</article>
+<article id="chat" tabindex="-1">
+ <div>
+  <small>04 / 10</small>
+  <h2>Draft a release note.</h2>
+  <p>Open <strong>Personal</strong> and describe what shipped this week. Ask for a short release note. Once you see the draft, try a follow-up like “Lead with the filter fix. Keep it to two sentences.”</p>
+  <nav><a class="back" href="#default">Back</a><a href="#phone">See it on mobile →</a></nav>
+ </div>
+ <figure><img src="media/workspace.png" alt="Personal rewrites a release note after a follow-up request."></figure>
+</article>
+<article id="phone" tabindex="-1">
+ <div>
+  <small>05 / 10</small>
+  <h2>Review the draft on your phone.</h2>
+  <p>Open the same web app in your mobile browser and sign in with your personal key. Select <strong>Personal</strong> to pick up the conversation where you left off.</p>
+  <nav><a class="back" href="#chat">Back</a><a href="#team">Explore more models →</a></nav>
+ </div>
+ <figure><img src="media/phone.png" alt="The same release note in a mobile browser."></figure>
+</article>
+<article id="team" tabindex="-1">
+ <div>
+  <small>06 / 10</small>
+  <h2>Use multiple models.</h2>
+  <p>Open <strong>Model providers → View models</strong> to see which models your team can use. Choose <strong>Add provider</strong> to expand the list without changing the team default.</p>
+  <nav><a class="back" href="#phone">Back</a><a href="#bot">Build a bot →</a></nav>
+ </div>
+ <figure><img src="media/providers.png" alt="A team with multiple providers and an expanded model list."></figure>
+</article>
+<article id="bot" tabindex="-1">
+ <div>
+  <small>07 / 10</small>
+  <h2>Save your editorial brief.</h2>
+  <p>If you write release notes every Friday, save your instructions in a bot. Choose <strong>New bot → Public Comms</strong>, name it Release editor and tell it to lead with customer-facing changes and flag claims that need review.</p>
+  <nav><a class="back" href="#team">Back</a><a href="#model">Pick its model →</a></nav>
+ </div>
+ <figure><img src="media/build.png" alt="The new Release editor bot has a name and a reusable editorial brief."></figure>
+</article>
+<article id="model" tabindex="-1">
+ <div>
+  <small>08 / 10</small>
+  <h2>Give the editor its own model.</h2>
+  <p>Open <strong>Configure model and tools → AI model</strong>. Keep the default or choose a provider and model for Release editor. Other bots keep their own settings.</p>
+  <nav><a class="back" href="#bot">Back</a><a href="#tools">Choose tools →</a></nav>
+ </div>
+ <figure><img src="media/models.png" alt="The editor’s AI model settings show separate Provider and Model fields."></figure>
+</article>
+<article id="tools" tabindex="-1">
+ <div>
+  <small>09 / 10</small>
+  <h2>Let it read the changelog.</h2>
+  <p>Under <strong>Tools &amp; access</strong>, turn on <strong>Work with files</strong>. Leave browsing and shell commands off. Review which actions need approval in Permissions, then select <strong>Create bot</strong>.</p>
+  <nav><a class="back" href="#model">Back</a><a href="#invite">Invite a teammate →</a></nav>
+ </div>
+ <figure><img src="media/tools.png" alt="File access is enabled while browsing and shell commands are off."></figure>
+</article>
+<article id="invite" tabindex="-1">
+ <div>
+  <small>10 / 10</small>
+  <h2>Share the editor.</h2>
+  <p>In <strong>Team settings → Teammates</strong>, select <strong>Invite teammate</strong> and create a one-use link. Send it privately. Once your teammate joins, open Release editor’s <strong>Bot settings → Access &amp; collaboration</strong> to share the bot.</p>
+  <nav><a class="back" href="#tools">Back</a><a href="#setup">Replay tour ↻</a></nav>
+ </div>
+ <figure><img src="media/invite.png" alt="A pending team invitation with a Revoke button."></figure>
+</article>
+<footer>
+ <div class="steps" role="navigation" aria-label="Tour sections">
+  <a class="step" href="#setup">Setup</a>
+  <a class="step" href="#connect">Provider</a>
+  <a class="step" href="#default">Default</a>
+  <a class="step" href="#chat">Chat</a>
+  <a class="step" href="#phone">Mobile</a>
+  <a class="step" href="#team">More models</a>
+  <a class="step" href="#bot">New bot</a>
+  <a class="step" href="#model">Bot model</a>
+  <a class="step" href="#tools">Tools</a>
+  <a class="step" href="#invite">Sharing</a>
+ </div>
+ <span>Screenshots show example accounts and models</span>
+</footer>
+</main>
+</body>
+</html>

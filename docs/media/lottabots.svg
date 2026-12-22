@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="250" viewBox="0 0 1280 250" role="img" aria-labelledby="title description">
+ <title id="title">LottaBots</title>
+ <desc id="description">Three pixel bots pass a message along a dotted line. The final bot checks it off.</desc>
+ <style>
+ @keyframes hop {0%,6%,27%,100%{transform:translateY(0)}16%{transform:translateY(-13px)}}
+ @keyframes blink {0%,8%,14%,100%{transform:scaleY(1)}11%{transform:scaleY(.13)}}
+ @keyframes travel {0%,5%{transform:translateX(0);opacity:0}10%,27%{opacity:1}32%,100%{transform:translateX(90px);opacity:0}}
+ @keyframes check {0%,65%,100%{opacity:0}69%,93%{opacity:1}}
+ @media (prefers-reduced-motion:no-preference) {
+ .bob{animation:hop 4.5s ease-in-out infinite}
+ .eyes{transform-origin:32px 28px;animation:blink 4.5s infinite}
+ .packet{animation:travel 4.5s ease-in-out infinite;opacity:0}
+ .done{animation:check 4.5s ease-in-out infinite;opacity:0}
+ }
+ </style>
+ <defs>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#5c5678"/></pattern>
+  <linearGradient id="fade"><stop stop-color="#13131b" offset=".32"/><stop stop-color="#13131b" stop-opacity=".12" offset=".9"/></linearGradient>
+  <radialGradient id="haze"><stop stop-color="#312653"/><stop offset="1" stop-color="#161522"/></radialGradient>
+  <clipPath id="panel"><rect width="1280" height="250" rx="18"/></clipPath>
+ </defs>
+ <g clip-path="url(#panel)">
+  <rect width="1280" height="250" fill="url(#haze)"/><rect width="1280" height="250" fill="url(#grid)"/><rect width="1280" height="250" fill="url(#fade)"/>
+  <text x="61" y="126" font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" font-size="80" letter-spacing="-3" fill="#f8f6ff">Lotta<tspan fill="#c6a9ff">Bots</tspan></text>
+  <text x="65" y="181" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" fill="#d1cedf">A private AI workspace for your team</text>
+  <path d="M735 132H880M990 132H1120" stroke="#a591c2" stroke-width="2.5" stroke-dasharray="4 8"/>
+  <g transform="translate(745 122)"><g class="packet" style="animation-delay:0s"><rect width="30" height="21" rx="3" fill="#f3edff"/><path d="M1 2L15 12L29 2" stroke="#7f619f" stroke-width="2.5" fill="none"/></g></g>
+<g transform="translate(990 122)"><g class="packet" style="animation-delay:1.35s"><rect width="30" height="21" rx="3" fill="#f3edff"/><path d="M1 2L15 12L29 2" stroke="#7f619f" stroke-width="2.5" fill="none"/></g></g>
+  <g transform="translate(626 73)">
+  <ellipse cx="64" cy="137" rx="43" ry="5" fill="#060610"/>
+  <g class="bob" style="animation-delay:0s">
+   <g transform="scale(2)">
+    <clipPath id="body-0"><path d="M20 8H44V12H52V20H56V56H48V48H40V56H32V48H24V56H16V48H8V20H12V12H20Z"/></clipPath>
+    <path d="M20 8H44V12H52V20H56V56H48V48H40V56H32V48H24V56H16V48H8V20H12V12H20Z" fill="#d392aa"/>
+    <path d="M20 8H44V12H52V20H56V56H48V48H40V56H32V48H24V56H16V48H8V20H12V12H20Z" transform="translate(4 -4)" fill="#eaa1bb" clip-path="url(#body-0)"/>
+    <g class="eyes" style="animation-delay:0s"><path fill="#292537" d="M24 24H32V32H24ZM40 24H48V32H40Z"/></g>
+
+   </g>
+  </g>
+ </g>
+  <g transform="translate(868 73)">
+  <ellipse cx="64" cy="137" rx="43" ry="5" fill="#060610"/>
+  <g class="bob" style="animation-delay:1.35s">
+   <g transform="scale(2)">
+    <clipPath id="body-1"><path d="M12 8H24V16H40V8H52V48H48V56H16V48H12Z"/></clipPath>
+    <path d="M12 8H24V16H40V8H52V48H48V56H16V48H12Z" fill="#a28dd1"/>
+    <path d="M12 8H24V16H40V8H52V48H48V56H16V48H12Z" transform="translate(4 -4)" fill="#b49be8" clip-path="url(#body-1)"/>
+    <g class="eyes" style="animation-delay:1.35s"><path fill="#292537" d="M20 24H28V32H20ZM36 24H44V32H36Z"/></g>
+    <path d="M17 24H31V37H17ZM35 24H49V37H35ZM31 29H35" stroke="#292537" stroke-width="3" fill="none"/>
+   </g>
+  </g>
+ </g>
+  <g transform="translate(1102 73)">
+  <ellipse cx="64" cy="137" rx="43" ry="5" fill="#060610"/>
+  <g class="bob" style="animation-delay:2.7s">
+   <g transform="scale(2)">
+    <clipPath id="body-2"><path d="M12 8H52V40H48V48H40V52H36V56H28V52H24V48H16V40H12Z"/></clipPath>
+    <path d="M12 8H52V40H48V48H40V52H36V56H28V52H24V48H16V40H12Z" fill="#84b8a1"/>
+    <path d="M12 8H52V40H48V48H40V52H36V56H28V52H24V48H16V40H12Z" transform="translate(4 -4)" fill="#93ccb1" clip-path="url(#body-2)"/>
+    <g class="eyes" style="animation-delay:2.7s"><path fill="#292537" d="M16 28H20V24H24V28H28V32H24V28H20V32H16ZM36 28H40V24H44V28H48V32H44V28H40V32H36Z"/></g>
+
+   </g>
+  </g>
+ </g>
+  <g class="done"><path fill="#efe9ff" d="M1194 30H1244V68H1207L1194 80Z"/><path d="M1207 49L1216 57L1231 40" fill="none" stroke="#2f7854" stroke-width="5"/></g>
+ </g>
+</svg>

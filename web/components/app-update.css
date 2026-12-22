@@ -1,0 +1,96 @@
+.app-update {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 40;
+  max-width: calc(100vw - 40px);
+  font-family: var(--font-default);
+  color: var(--text);
+}
+.app-update-toast {
+  width: 374px;
+  max-width: 100%;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  box-shadow: 0 6px 28px #00000014;
+}
+.dark .app-update-toast {
+  box-shadow: 0 6px 28px #00000055;
+}
+.app-update-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.app-update-intro > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--link);
+}
+.app-update-intro h2 {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  margin: 0 0 5px;
+}
+.app-update-intro p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 20px;
+}
+.app-update-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+.app-update button {
+  font: 500 13px/18px var(--font-default);
+  border-radius: 5px;
+  padding: 7px 12px;
+  border: 1px solid transparent;
+}
+.app-update-later {
+  color: var(--text-secondary);
+  background: transparent;
+}
+.app-update-later:hover {
+  background: var(--selection);
+}
+.app-update-refresh {
+  color: var(--inverse);
+  background: var(--text);
+}
+.app-update-refresh:hover {
+  background: var(--text-secondary);
+}
+.app-update button.app-update-reminder {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  background: var(--bg);
+  border-color: var(--border);
+  box-shadow: 0 3px 12px #00000014;
+}
+.app-update-reminder svg {
+  color: var(--link);
+}
+.app-update-reminder:hover {
+  background: var(--bg-secondary);
+}
+@media (max-width: 600px) {
+  .app-update {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    max-width: calc(100vw - 24px);
+  }
+}
+@media (pointer: coarse) {
+  .app-update button {
+    min-height: 44px;
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.data/
+.state/
+artifacts/
+.DS_Store
+
+.output/
+dist/
+.tanstack/

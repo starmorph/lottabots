@@ -1,0 +1,39 @@
+.modal.workspace-settings-dialog{width:min(860px,calc(100vw - 32px))}
+.modal.workspace-settings-dialog>div:last-child{padding:0}
+.workspace-settings-layout{display:grid;grid-template-columns:190px minmax(0,1fr);min-height:430px}
+.workspace-settings-sidebar{display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:16px 12px;border-right:1px solid var(--border)}
+.workspace-settings-groups{display:flex;flex-direction:column;gap:16px}
+.workspace-settings-sidebar nav{display:flex;flex-direction:column;gap:4px}
+.workspace-settings-group-label{padding:0 10px 6px;color:var(--text-secondary);font-size:12px}
+.workspace-settings-sidebar button{display:flex;align-items:center;gap:10px;min-height:40px;width:100%;padding:10px;border-radius:var(--radius-control);font-size:14px;text-align:left;color:var(--text-secondary)}
+.workspace-settings-sidebar button:hover,.workspace-settings-sidebar button[aria-current]{background:var(--selection);color:var(--text)}
+.workspace-settings-sidebar svg{flex-shrink:0}
+.workspace-settings-account{border-top:1px solid var(--border);padding-top:12px}
+.workspace-settings-account p{padding:0 10px 8px;color:var(--text-secondary);font-size:12px;overflow-wrap:anywhere}
+.workspace-settings-content{padding:24px;min-width:0}
+.workspace-settings-content>h3{margin-bottom:20px;font:400 20px/1.3 var(--font-brand)}
+.workspace-settings-back{display:none}
+/* Phones: full-screen sheet that drills in. The menu is one screen; each section is the next,
+   with a back button in the header. Only the content area scrolls. */
+@media(max-width:600px){
+ .modal.workspace-settings-dialog[open]{display:flex;flex-direction:column;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0;overflow:hidden}
+ .modal.workspace-settings-dialog>div:first-child{padding:12px 12px 12px 20px;padding-top:max(12px,env(safe-area-inset-top));align-items:center}
+ .modal.workspace-settings-dialog h2{font-size:20px}
+ .modal.workspace-settings-dialog>div:last-child{flex:1;min-height:0}
+ .workspace-settings-back{display:inline-flex;width:36px;height:36px;margin-left:-10px}
+ .workspace-settings-layout{display:block;height:100%;min-height:0}
+ .workspace-settings-layout[data-view=menu] .workspace-settings-content,.workspace-settings-layout[data-view=section] .workspace-settings-sidebar{display:none}
+ .workspace-settings-sidebar{height:100%;overflow-y:auto;padding:12px 12px max(16px,env(safe-area-inset-bottom));border-right:0;gap:24px}
+ .workspace-settings-sidebar button{min-height:48px;font-size:15px}
+ .workspace-settings-content{height:100%;overflow-y:auto;padding:16px 20px max(24px,env(safe-area-inset-bottom))}
+ .workspace-settings-content>h3{margin-bottom:16px}
+}
+/* Desktop: a fixed-size window. Switching sections or loading data scrolls the content pane
+   instead of resizing the dialog, and the stable gutter keeps rows from shifting sideways. */
+@media(min-width:601px){
+ .modal.workspace-settings-dialog[open]{display:flex;flex-direction:column;height:min(680px,calc(100dvh - 48px));overflow:hidden}
+ .modal.workspace-settings-dialog>div:last-child{flex:1;min-height:0}
+ .workspace-settings-layout{height:100%;min-height:0}
+ .workspace-settings-sidebar{overflow-y:auto}
+ .workspace-settings-content{overflow-y:auto;scrollbar-gutter:stable}
+}

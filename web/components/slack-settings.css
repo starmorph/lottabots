@@ -1,0 +1,25 @@
+.slack-settings-toggle{display:flex;align-items:center;gap:10px;line-height:1.5;cursor:pointer}
+.slack-settings-toggle>input{width:16px;height:16px;flex:0 0 16px;margin:0;accent-color:var(--accent)}
+
+.slack-settings-fields{display:flex;flex-direction:column;gap:20px;border:0;padding:0;margin:0;min-width:0}
+.slack-settings-save{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-top:16px;border-top:1px solid var(--border)}
+.slack-settings-save p{font-size:13px;color:var(--text-secondary)}
+
+.slack-connection-settings{margin-top:20px}
+
+.slack-linked{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.slack-linked>p{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.slack-linked>p>svg{color:var(--success)}
+.slack-linked-id{font-size:13px;color:var(--text-secondary)}
+
+.slack-link{display:flex;flex-direction:column;gap:16px;padding-bottom:8px}
+.slack-link-steps{display:flex;flex-direction:column;gap:18px;margin:0;padding:0;list-style:none;counter-reset:slack-step}
+.slack-link-steps>li{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-left:36px;counter-increment:slack-step}
+.slack-link-steps>li::before{content:counter(slack-step);position:absolute;left:0;top:-1px;width:24px;height:24px;border-radius:50%;background:var(--bg-secondary);color:var(--text-secondary);font-size:13px;line-height:24px;text-align:center}
+.slack-link-step-title{font-weight:500}
+.slack-link-hint{font-size:13px;color:var(--text-secondary)}
+.slack-link-code{display:flex;gap:8px;width:100%;max-width:440px}
+.slack-link-code>input{flex:1;min-width:0;font-family:var(--font-mono);font-size:13px;text-overflow:ellipsis}
+.slack-link-code>.button,.slack-link-steps a.button{display:inline-flex;align-items:center;gap:6px}
+.slack-link-text-button{padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.slack-link-text-button:hover:not(:disabled){color:var(--text)}

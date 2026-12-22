@@ -1,0 +1,25 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": [
+      "ES2024",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "types": [
+      "node"
+    ],
+    "erasableSyntaxOnly": true
+  },
+  "include": [
+    "desktop/image/**/*.ts",
+    "src/**/*.ts",
+    "shared/**/*.ts",
+    "scripts/**/*.ts",
+    "test/types/**/*.ts",
+    "test/*.test.ts",
+    "workspace/**/*.ts"
+  ]
+}

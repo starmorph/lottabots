@@ -1,0 +1,905 @@
+.owner-screen {
+  height: 100dvh;
+  overflow: auto;
+  background: var(--bg-secondary);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.owner-screen header,
+.owner-heading,
+.owner-member,
+.owner-count {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.owner-screen header {
+  padding: 22px clamp(18px, 4vw, 60px);
+}
+.owner-screen main {
+  width: min(720px, calc(100% - 36px));
+  margin: clamp(20px, 5vh, 64px) auto 64px;
+}
+.owner-heading h1 {
+  font: 400 clamp(30px, 4vw, 40px)/1.2 var(--font-brand);
+  letter-spacing: -0.03em;
+  margin: 8px 0;
+  outline: none;
+}
+.owner-later,
+.owner-heading button.underline {
+  color: var(--text-secondary);
+}
+.owner-later button {
+  color: var(--text);
+}
+.owner-rename {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.owner-rename .field {
+  flex: 1;
+  min-width: 150px;
+}
+.owner-heading .login-companions {
+  flex: none;
+  gap: 3px;
+}
+.owner-heading .login-companions .pixel-avatar {
+  width: 44px;
+  height: 44px;
+}
+.owner-heading .login-companions .pixel-avatar:nth-child(2) {
+  width: 56px;
+  height: 56px;
+}
+.owner-card {
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-surface);
+  background: var(--bg);
+  margin-bottom: 16px;
+}
+.owner-card h2 {
+  font: 500 21px/1.35 var(--font-brand);
+  letter-spacing: -0.015em;
+}
+.owner-card h2 + div,
+.owner-card p,
+.owner-card details {
+  margin-top: 8px;
+}
+.owner-card p,
+.owner-member small {
+  color: var(--text-secondary);
+}
+.owner-card p.error {
+  color: var(--error);
+}
+.owner-card .team-links > p:first-child {
+  margin: 0;
+}
+.owner-card .team-links form {
+  margin-bottom: 4px;
+}
+.owner-card h3,
+.owner-card h4 {
+  font-weight: 550;
+}
+.owner-member {
+  margin-top: 14px;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+.owner-member small {
+  flex-shrink: 0;
+  font-size: 13px;
+}
+.owner-action {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.owner-action .team-confirm {
+  align-items: flex-start;
+  margin-bottom: 16px;
+  cursor: pointer;
+}
+.owner-action .team-confirm input {
+  flex: none;
+  margin-top: 3px;
+}
+.owner-steps {
+  list-style: decimal;
+  padding-left: 20px;
+}
+.owner-steps li {
+  margin-top: 22px;
+  padding-left: 6px;
+}
+.owner-steps code {
+  font-size: 13px;
+  color: var(--text);
+}
+.render-key-help summary,
+.owner-steps summary,
+.owner-card a {
+  cursor: pointer;
+  color: var(--link);
+  text-decoration: underline;
+}
+.render-key-help dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px 14px;
+  margin: 14px 0;
+  font-size: 14px;
+}
+.render-key-help dd {
+  margin: 0;
+  color: var(--text-secondary);
+  text-align: right;
+}
+.owner-entry {
+  margin: 4px 12px 8px;
+  padding: 9px 10px;
+  font-size: 14px;
+  border-radius: var(--radius-control);
+}
+.owner-entry:hover {
+  background: var(--selection);
+}
+@media (max-width: 600px) {
+  .owner-heading .login-companions {
+    display: none;
+  }
+  .owner-screen header {
+    padding: 16px;
+  }
+  .owner-screen header .button {
+    padding: 9px;
+    font-size: 13px;
+  }
+  .owner-screen header .brand-lockup {
+    font-size: 16px;
+  }
+  .owner-screen .team-links form > * {
+    width: 100%;
+    flex-basis: 100%;
+  }
+}
+.workflow-progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-control);
+}
+.workflow-progress [role='status'] {
+  display: grid;
+  gap: 4px;
+  font-weight: 500;
+}
+.workflow-progress small {
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 400;
+}
+.workflow-setup form {
+  display: grid;
+  gap: 14px;
+  margin-top: 14px;
+}
+.workflow-setup form p {
+  margin: 0;
+}
+.workflow-setup .field,
+.workflow-setup form > div {
+  min-width: 0;
+}
+.workflow-setup input:not([type='checkbox']) {
+  width: 100%;
+  min-width: 0;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  padding: 10px 12px;
+}
+
+.workflow-setup summary {
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+.workflow-setup details,
+.workflow-setup > button {
+  margin-top: 16px;
+}
+.workflow-setup h3,
+.trust-console,
+.workflow-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.workflow-setup h3 {
+  font-size: 18px;
+}
+.workflow-buttons {
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.connection-actions p {
+  margin-top: 8px;
+  font-size: 13px;
+}
+.provider-success {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  padding-block: 20px;
+  border-block: 1px solid var(--border);
+}
+.provider-success [role='status'] {
+  flex: 1 1 280px;
+}
+.provider-success p {
+  font-size: 13px;
+  margin-top: 5px;
+}
+.task-complete h2,
+.owner-card .task-verified {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.provider-success h3 svg,
+.task-complete h2 svg,
+.task-verified svg {
+  color: var(--success);
+  flex-shrink: 0;
+}
+.owner-card .task-verified {
+  color: var(--text);
+  margin-top: 14px;
+}
+.owner-card .task-start {
+  margin-top: 20px;
+  padding: clamp(14px, 3vw, 20px);
+  border-radius: var(--radius-control);
+  background: var(--bg-secondary);
+}
+.task-start h3 {
+  font-size: 17px;
+}
+.task-start strong {
+  color: var(--text);
+}
+.owner-card .task-settings {
+  margin-top: 20px;
+}
+.task-settings summary {
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+.task-settings > .button {
+  margin-block: 12px 4px;
+}
+.owner-card .connection-options + .render-key-help,
+.owner-card .workflow-setup + .render-key-help {
+  margin-top: 12px;
+}
+@media (max-width: 560px) {
+  .provider-success .button,
+  .workflow-buttons .button,
+  .owner-action .button.primary {
+    width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+.trust-guide {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+  padding: 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+}
+.trust-guide .button,
+.trust-console {
+  justify-self: start;
+}
+.trust-guide .field {
+  display: grid;
+  gap: 6px;
+}
+.trust-guide small {
+  color: var(--text-secondary);
+}
+.trust-claim {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3px 12px;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+.trust-claim strong {
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.trust-claim code {
+  grid-column: 1;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.trust-claim button {
+  grid-column: 2;
+  grid-row: 1/3;
+  padding: 9px;
+}
+
+.workflow-setup .trust-guide .underline {
+  justify-self: start;
+}
+@media (max-width: 480px) {
+  .trust-guide {
+    padding: 12px;
+  }
+  .workflow-buttons .button,
+  .connection-check .button {
+    width: 100%;
+    white-space: normal;
+  }
+}
+
+.owner-card .workflow-setup {
+  margin-top: 14px;
+  padding-top: 0;
+  border-top: 0;
+}
+.provider-picker {
+  margin-bottom: 20px;
+}
+.provider-picker .select-field {
+  width: 100%;
+}
+.subject-panel {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  padding: 14px;
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+}
+.subject-panel .trust-claim {
+  border: 0;
+  padding: 0;
+}
+.subject-panel .trust-claim strong {
+  font-size: 15px;
+  font-weight: 550;
+  color: var(--text);
+}
+.subject-panel p {
+  font-size: 13px;
+}
+.subject-panel .field {
+  font-size: 13px;
+}
+
+.bot-setup-notice {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+.bot-setup-notice a {
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.bot-setup-notice a:hover {
+  color: var(--text-secondary);
+}
+.multiplayer-main > .bot-setup-notice {
+  padding: 8px 24px;
+}
+.empty-workspace-collaboration .bot-setup-notice {
+  justify-content: center;
+}
+
+.owner-card .provider-list {
+  margin: 20px 0 16px;
+}
+.provider-list > h3 {
+  margin-bottom: 12px;
+}
+.provider-row {
+  border-top: 1px solid var(--border);
+  padding: 18px 0;
+}
+.provider-row:last-child {
+  border-bottom: 1px solid var(--border);
+}
+.provider-line,
+.provider-actions,
+.provider-title,
+.provider-state,
+.provider-models summary,
+.provider-notice {
+  display: flex;
+  align-items: center;
+}
+.provider-line {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.provider-actions {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.provider-title {
+  align-items: flex-start;
+  gap: 12px;
+}
+.provider-title .provider-logo {
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+}
+.provider-title h3 {
+  font-size: 16px;
+  line-height: 1.45;
+}
+.provider-state {
+  gap: 5px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.provider-state svg,
+.provider-notice svg {
+  color: var(--success);
+  flex-shrink: 0;
+}
+.provider-models {
+  padding-left: 34px;
+  font-size: 13px;
+}
+.provider-models details {
+  margin-top: 5px;
+}
+.provider-models summary {
+  cursor: pointer;
+  gap: 4px;
+  width: fit-content;
+}
+.provider-models summary::-webkit-details-marker {
+  display: none;
+}
+.provider-models details[open] summary svg {
+  transform: rotate(90deg);
+}
+.provider-models ul {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+  gap: 7px 14px;
+  padding: 12px 14px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-control);
+  font: 12px/1.5 var(--font-mono, monospace);
+}
+.provider-notice {
+  gap: 8px;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+@media (max-width: 520px) {
+  .provider-actions:has(button + button) {
+    width: 100%;
+    margin-left: 31px;
+  }
+  .provider-actions .button {
+    min-height: 38px;
+  }
+  .provider-line {
+    gap: 8px;
+  }
+  .provider-title {
+    gap: 9px;
+  }
+  .provider-models {
+    padding-left: 31px;
+  }
+}
+
+.owner-screen {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+.owner-screen header {
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--border);
+}
+.owner-layout {
+  display: grid;
+  grid-template-columns: 244px minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+}
+.owner-layout aside {
+  border-right: 1px solid var(--border);
+  background: var(--bg-secondary);
+  padding: 24px 12px;
+  overflow: auto;
+}
+.owner-heading {
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0 12px 20px;
+  gap: 4px;
+}
+.owner-heading strong {
+  font-size: 16px;
+}
+.owner-heading .owner-rename {
+  display: grid;
+  width: 100%;
+}
+.owner-heading input {
+  width: 100%;
+  min-width: 0;
+}
+.owner-content {
+  overflow: auto;
+}
+.owner-breadcrumb {
+  padding: 18px 30px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+.owner-screen main {
+  width: min(780px, calc(100% - 48px));
+  margin: clamp(28px, 6vh, 72px) auto;
+}
+.owner-screen h2 {
+  font-size: clamp(21px, 3vw, 26px);
+  font-weight: 550;
+  letter-spacing: -0.03em;
+}
+.owner-screen h3 {
+  font-size: 17px;
+  font-weight: 550;
+}
+.owner-screen main p,
+.owner-dialog p {
+  color: var(--text-secondary);
+  margin: 7px 0;
+}
+.owner-screen main p.error,
+.owner-dialog p.error {
+  color: var(--error);
+}
+.owner-count {
+  flex-wrap: wrap;
+}
+.owner-screen .owner-card {
+  margin: 18px 0 28px;
+  background: var(--bg-secondary);
+  padding: 22px;
+}
+.owner-screen .owner-card.provider-list,
+.owner-screen .members {
+  padding: 0;
+}
+.provider-row,
+.owner-member {
+  padding: 20px;
+  margin-top: 0;
+}
+.provider-row:first-child,
+.owner-member:first-child,
+.owner-screen .team-link:first-child {
+  border-top: 0;
+}
+.owner-screen .team-link:first-child {
+  padding-top: 0;
+}
+.provider-row:last-child {
+  border-bottom: 0;
+}
+.provider-title h3 small {
+  font-size: 11px;
+  font-weight: 500;
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--selection);
+  color: var(--link);
+}
+.provider-line .provider-state {
+  margin-top: 5px;
+  color: var(--text-secondary);
+}
+.provider-models ul {
+  background: var(--bg);
+  font: 14px/1.5 var(--font-default);
+}
+.provider-models li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.provider-models li svg {
+  color: var(--success);
+  flex-shrink: 0;
+}
+.provider-actions button[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.default-summary {
+  margin: 26px 0;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 22px;
+}
+.team-nav {
+  flex-shrink: 0;
+  padding: 6px 12px 12px;
+  color: var(--text-secondary);
+  font: 14px/1.45 var(--font-default);
+}
+.team-nav button,
+.owner-entry,
+.workflow-context,
+.owner-options button,
+.update-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.team-nav button {
+  width: 100%;
+  border-radius: var(--radius-control);
+  padding: 10px 12px;
+  min-height: 38px;
+  text-align: left;
+}
+.team-nav button:hover,
+.team-nav [aria-current='page'] {
+  background: var(--selection);
+  color: var(--text);
+}
+.team-nav [aria-current='page'] svg {
+  color: var(--link);
+}
+.team-nav .team-toggle {
+  justify-content: space-between;
+  font: 12px/1.35 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.065em;
+}
+.team-toggle[aria-expanded='false'] svg {
+  transform: rotate(-90deg);
+}
+.owner-layout .team-nav {
+  padding: 0;
+}
+.owner-dialog.modal {
+  max-width: min(540px, calc(100vw - 28px));
+  max-height: 92dvh;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  font: 14px/1.55 var(--font-default);
+}
+.owner-dialog.modal > div:first-child {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 2;
+  padding: 18px 22px;
+}
+.owner-dialog .workflow-buttons {
+  justify-content: space-between;
+  position: sticky;
+  bottom: 0;
+  background: var(--bg);
+  padding: 12px 0;
+}
+.owner-dialog .workflow-setup {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.owner-dialog .workflow-setup > * {
+  min-width: 0;
+  margin: 0;
+}
+.owner-dialog .workflow-setup a,
+.owner-dialog .workflow-setup summary {
+  color: var(--link);
+}
+.owner-dialog .workflow-setup .underline {
+  justify-self: start;
+}
+.workflow-context,
+.update-note {
+  padding: 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+}
+.update-note {
+  margin: 20px 0;
+  align-items: flex-start;
+}
+.update-note svg {
+  margin-top: 2px;
+  flex-shrink: 0;
+  color: var(--link);
+}
+.owner-options {
+  margin: 18px 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  overflow: hidden;
+}
+.owner-options button {
+  width: 100%;
+  padding: 16px 18px;
+  text-align: left;
+  gap: 14px;
+}
+.owner-options button:hover {
+  background: var(--selection);
+}
+.owner-options button + button {
+  border-top: 1px solid var(--border);
+}
+.owner-options span:not(.provider-logo) {
+  flex: 1;
+}
+.owner-options small {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+.team-model .select-field {
+  margin: 20px 0;
+}
+.team-model .workflow-buttons {
+  justify-content: space-between;
+}
+.owner-dialog .team-copy input,
+.owner-dialog .team-links input {
+  padding: 10px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+}
+@media (max-width: 760px) {
+  .owner-screen header {
+    padding: 12px 16px;
+  }
+  .owner-layout {
+    display: block;
+  }
+  .owner-layout aside {
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
+  }
+  .owner-layout .team-nav > div:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .owner-layout .team-nav > div button {
+    width: auto;
+  }
+  .owner-heading {
+    padding: 6px 10px 0;
+    flex-direction: row;
+    align-items: center;
+  }
+  .owner-breadcrumb {
+    display: none;
+  }
+  .owner-screen main {
+    width: calc(100% - 32px);
+    margin: 22px auto 42px;
+  }
+  .owner-screen .owner-card {
+    padding: 16px;
+  }
+  .owner-screen .owner-card.provider-list,
+  .owner-screen .members {
+    padding: 0;
+  }
+  .provider-row,
+  .owner-member {
+    padding: 15px;
+  }
+  .provider-actions .button {
+    padding: 7px 8px;
+    font-size: 12px;
+  }
+  .provider-actions {
+    gap: 4px;
+  }
+  .owner-dialog.modal > div {
+    padding: 16px;
+  }
+  .owner-dialog .team-links form {
+    display: grid;
+  }
+  .owner-dialog .workflow-buttons .button {
+    width: auto;
+  }
+}
+.owner-dialog .provider-key-help {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.owner-dialog .workflow-setup .setup-destination {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.owner-dialog .workflow-setup .setup-destination:not(.button) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.owner-dialog .workflow-setup .button.setup-destination {
+  justify-self: start;
+  white-space: normal;
+  height: auto;
+  color: var(--text);
+}
+.setup-instructions summary {
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.owner-dialog .workflow-setup .setup-instructions .button.setup-destination {
+  display: flex;
+  width: fit-content;
+}
+.setup-instructions p,
+.setup-instructions li,
+.setup-instructions .button.setup-destination {
+  margin-top: 12px;
+}
+.setup-instructions ol {
+  list-style: decimal;
+  padding-left: 1.3em;
+  overflow-wrap: anywhere;
+}

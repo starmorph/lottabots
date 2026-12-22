@@ -1,0 +1,13 @@
+.encryption-notice {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 500;
+}
+.encryption-notice svg {
+  color: var(--success);
+  flex-shrink: 0;
+}

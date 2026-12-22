@@ -1,0 +1,141 @@
+.workspace-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+.workspace-settings-content:has(.workspace-tools-tabs) {
+  container: hub-tools / inline-size;
+}
+.workspace-tools-tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 2px;
+}
+.workspace-tool-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.workspace-tools-tabs button[aria-pressed='true'] {
+  background: var(--selection);
+  color: var(--text);
+  font-weight: 600;
+}
+.workspace-tool-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-surface);
+  background: var(--bg-secondary);
+  min-width: 0;
+}
+.workspace-tool-card p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.workspace-tool-card pre,
+.workspace-tools pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 300px;
+  overflow: auto;
+  font-size: 12px;
+  padding: 12px;
+  background: var(--bg);
+  border-radius: var(--radius-control);
+}
+.workspace-tools textarea {
+  min-height: 120px;
+}
+.workspace-tool-list,
+.workspace-request-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.workspace-request-cards {
+  max-height: 320px;
+  overflow: auto;
+  margin-bottom: 12px;
+}
+.workspace-tool-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+}
+.workspace-tool-check input {
+  width: auto;
+  margin-top: 3px;
+}
+.workspace-tool-preview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.workspace-tool-rule {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.workspace-tool-rule .select-field {
+  flex: 1;
+  min-width: 100px;
+}
+@media (max-width: 600px) {
+  .workspace-tool-preview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.workspace-tools-tabs .button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding-inline: 8px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+@container hub-tools (max-width: 555px) {
+  .workspace-tools-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .workspace-tools-tabs .button {
+    padding-inline: 2px;
+    min-height: 44px;
+    font-size: 12px;
+    line-height: 1.15;
+    white-space: normal;
+  }
+  .workspace-tools-tabs .button svg { display: none; }
+}
+@container hub-tools (max-width: 295px) {
+  .workspace-tools-tabs .button svg { display: block; }
+  .workspace-tools-tabs .button span { display: none; }
+}
+.workspace-tool-actions .button,.workspace-tool-card>.button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.workspace-tools-tabs .button svg,.workspace-tool-actions .button svg{flex-shrink:0}
+.workspace-trigger-heading{display:flex;align-items:center;gap:10px}
+.workspace-trigger-heading>svg{color:var(--text-secondary);flex-shrink:0}
+.workspace-trigger-status{margin-left:auto;padding:3px 8px;border-radius:var(--radius-control);background:var(--selection);color:var(--text-secondary);font-size:11px;white-space:nowrap}
+.workspace-trigger-status.active{color:var(--text);font-weight:600}
+.workspace-tool-rule{align-items:flex-end}
+.library-item-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.library-item-bar p{flex:1;min-width:180px;font-size:13px;color:var(--text-secondary)}
+@media(max-width:600px){.library-item-bar p{flex-basis:100%}}
+.library-import{display:flex;flex-direction:column;gap:20px}
+.library-import .settings-form{padding:0}
+.library-instructions{max-height:180px;overflow:auto;padding:2px 0 8px;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.library-include{padding:6px 0;border-bottom:1px solid var(--border)}
+.library-include:last-child{border-bottom:0}
+.library-include summary{font-weight:400;font-size:13px;color:var(--text)}
+.library-include pre{max-height:200px;overflow:auto;padding:8px 0;font-family:var(--font-mono);font-size:11px;white-space:pre-wrap}

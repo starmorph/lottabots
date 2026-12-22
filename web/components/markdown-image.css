@@ -1,0 +1,32 @@
+.markdown-image-thumbnail {
+  display: inline-flex;
+  max-width: min(320px, 100%);
+  margin-block: 4px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-surface);
+  background: var(--bg-secondary);
+  vertical-align: middle;
+  cursor: zoom-in;
+}
+.markdown-image-thumbnail img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 240px;
+  object-fit: contain;
+}
+.markdown-image-thumbnail:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.modal.image-preview-modal {
+  width: min(1100px, calc(100vw - 32px));
+}
+.markdown-image-preview {
+  display: block;
+  max-width: 100%;
+  max-height: 75dvh;
+  margin-inline: auto;
+  object-fit: contain;
+}

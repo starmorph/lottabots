@@ -1,0 +1,111 @@
+/* Approved web palettes. More-specific root selectors override legacy shell
+   defaults, including CSS imported by individual routes. Avatar colors are untouched. */
+:root:not(.dark) {
+  --bg: #ffffff;
+  --bg-secondary: #f5f5f5;
+  --reply-bg: #f0f0f0;
+  --selection: #e7e7e7;
+  --border: #e0e0e0;
+  --text: #242424;
+  --text-secondary: #666666;
+  color-scheme: light;
+}
+:root:not(.dark)[data-light-palette='paper'] {
+  --bg: #faf7f2;
+  --bg-secondary: #f1ebe2;
+  --reply-bg: #eee7dc;
+  --selection: #e5dccf;
+  --border: #ded5c8;
+  --text: #292621;
+  --text-secondary: #655c53;
+}
+:root:not(.dark)[data-light-palette='mist'] {
+  --bg: #f5f7fa;
+  --bg-secondary: #eaf0f5;
+  --reply-bg: #e4eaf0;
+  --selection: #dce4ec;
+  --border: #d4dde7;
+  --text: #242a33;
+  --text-secondary: #596574;
+}
+:root.dark {
+  --bg: #181818;
+  --bg-secondary: #212121;
+  --reply-bg: #282828;
+  --selection: #343434;
+  --border: #3a3a3a;
+  --text: #f0f0f0;
+  --text-secondary: #b5b5b5;
+  color-scheme: dark;
+}
+:root.dark[data-dark-palette='slate'] {
+  --bg: #171b21;
+  --bg-secondary: #1f252d;
+  --reply-bg: #29313a;
+  --selection: #35404c;
+  --border: #3d4753;
+  --text-secondary: #b3bbc6;
+}
+:root.dark[data-dark-palette='black'] {
+  --bg: #090909;
+  --bg-secondary: #121212;
+  --reply-bg: #1b1b1b;
+  --selection: #2b2b2b;
+  --border: #303030;
+}
+:root:not(.dark),
+:root.dark {
+  --text-faint: var(--text-secondary);
+  --accent: var(--text-secondary);
+  --accent-strong: var(--text);
+  --link: var(--text);
+  --link-hover: var(--text-secondary);
+  --reply-outline: var(--border);
+  --bg-grid: var(--border);
+  --inverse: var(--bg);
+}
+/* Appearance reuses the Settings list rows and joined choice; palettes are selectable rows. */
+.appearance-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.appearance-palette {
+  width: 100%;
+  text-align: left;
+  color: inherit;
+  background: none;
+  border-width: 0 0 1px;
+  border-style: solid;
+  border-color: var(--border);
+}
+.appearance-palette:last-child {
+  border-bottom: 0;
+}
+.appearance-palette:hover .list-row-title {
+  color: var(--text);
+}
+.appearance-check {
+  flex-shrink: 0;
+  color: var(--text);
+  visibility: hidden;
+}
+.appearance-palette[aria-checked='true'] .appearance-check {
+  visibility: visible;
+}
+.appearance-swatches {
+  display: flex;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+}
+.appearance-swatches > span {
+  width: 9px;
+  height: 24px;
+}
+.appearance-help {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}

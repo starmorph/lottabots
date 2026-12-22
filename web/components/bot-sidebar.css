@@ -1,0 +1,80 @@
+.bot-row-wrap{--bot-action-right:3px;--bot-action-size:32px;position:relative;border-radius:var(--radius-control);flex-shrink:0}.bot-row-wrap:hover,.bot-row-wrap.selected,.bot-row-wrap.menu-open{background:var(--selection)}.bot-row-wrap .bot-row{padding-right:10px;background:transparent}.bot-row-more{position:absolute;right:var(--bot-action-right);top:50%;transform:translateY(-50%);width:var(--bot-action-size);height:var(--bot-action-size);opacity:0;color:var(--text-secondary)}.bot-row-wrap:hover .bot-row-more,.bot-row-wrap:focus-within .bot-row-more,.bot-row-wrap.menu-open .bot-row-more{opacity:1}.bot-row-wrap:hover .bot-unread,.bot-row-wrap:focus-within .bot-unread,.bot-row-wrap.menu-open .bot-unread{opacity:0}.bot-row-name{display:flex;align-items:center;gap:7px;min-width:0}.bot-unread{position:absolute;right:calc(var(--bot-action-right) + var(--bot-action-size)/2);top:50%;transform:translate(50%,-50%);width:7px;height:7px;border-radius:50%;outline:1px solid #6f788555;background:var(--text-faint);flex-shrink:0;pointer-events:none}.bot-row:has(.bot-unread) .bot-row-name{font-weight:600}.bot-group{display:flex;flex-direction:column;gap:2px}.bot-group>h2{display:flex;align-items:center;gap:6px;padding:14px 9px 6px;color:var(--text-faint);font-size:11px;font-weight:500;min-width:0}.bot-group:first-child>h2{padding-top:6px}.hidden-bots{margin-top:12px;border-top:1px solid var(--border);padding-top:6px}.hidden-bots-toggle{display:flex;align-items:center;gap:7px;width:100%;padding:8px 9px;text-align:left;font-size:11px;color:var(--text-faint)}.hidden-bots-toggle span{margin-left:auto}.hidden-bots-toggle:hover{color:var(--text)}.sidebar-notice{padding:10px;font-size:12px;color:var(--text-secondary);overflow-wrap:anywhere}.bot-context-menu{position:fixed;inset:auto;margin:0;padding:6px;width:min(260px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow-y:auto;border:1px solid var(--border);border-radius:var(--radius-surface);background:var(--bg-secondary);color:var(--text);box-shadow:0 12px 40px #0003,0 2px 8px #0001;font-size:14px}.bot-context-menu:popover-open{display:flex;flex-direction:column}.bot-context-menu button{display:flex;align-items:center;gap:12px;min-height:38px;padding:9px 11px;border-radius:var(--radius-control);text-align:left;line-height:20px;flex-shrink:0}.bot-context-menu button svg{width:18px;height:18px;stroke-width:1.65;color:var(--text-faint)}.bot-context-menu button:hover:not(:disabled),.bot-context-menu button:focus-visible{background:var(--selection);outline:none}.bot-context-menu [role=separator]{height:1px;min-height:1px;margin:5px 10px;background:var(--border)}.bot-context-menu .destructive,.bot-context-menu .destructive svg,.sidebar-form .destructive{color:#c3313b}.dark .bot-context-menu .destructive,.dark .bot-context-menu .destructive svg,.dark .sidebar-form .destructive{color:#ff676f}.sidebar-form{display:flex;flex-direction:column;gap:20px;font-size:14px;line-height:1.5}.sidebar-form-actions{display:flex;justify-content:flex-end;gap:8px}.sidebar-form .destructive:hover:not(:disabled){border-color:var(--error);background:color-mix(in srgb,var(--error) 8%,var(--bg))}@media(hover:none){.bot-row-wrap:not(:has(.bot-unread)) .bot-row-more{opacity:1}}@media(max-width:600px){.bot-context-menu button{min-height:44px}}
+
+/* Give each bot a readable two-line identity, with room for its avatar. */
+.bot-row-wrap .bot-row{min-height:59px;padding-block:10px;gap:11px;align-items:center}
+.bot-row-wrap .bot-row .avatar.pixel-avatar{width:32px;height:32px;flex-shrink:0}
+.bot-row-wrap .bot-row-copy{gap:0}
+.bot-row-wrap .bot-row-copy>span:first-child{font-size:14px;line-height:20px}
+.bot-row-wrap .bot-row-copy>span:last-child{font-size:12px;line-height:16px}
+
+/* Unread dot and menu share one center; interaction swaps the dot for actions. */
+@media(hover:none){.bot-row-wrap{--bot-action-right:3px;--bot-action-size:44px}.bot-list:not(.bot-list-compact) .bot-row-wrap:not(:has(.bot-unread)) .bot-row-preview{mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent calc(100% - 38px))}}
+
+/* Drop feedback never changes row geometry while choosing an insertion point. */
+.bot-row-wrap[draggable=true],.bot-row[draggable=true]{cursor:grab}
+.bot-row-wrap.dragging{opacity:.35}
+.bot-list-dragging .bot-row{cursor:grabbing}.bot-list-dragging .bot-row-more{opacity:0;pointer-events:none}
+.bot-row-wrap.drop-before::before,.bot-row-wrap.drop-after::before{content:'';position:absolute;left:8px;right:8px;height:2px;background:var(--link);border-radius:2px;pointer-events:none;z-index:3}
+.bot-row-wrap.drop-before::before{top:-2px}.bot-row-wrap.drop-after::before{bottom:-2px}
+.bot-group.is-collapsed.drop-group .bot-section-toggle,.bot-group.drop-group .bot-drop-empty{background:var(--selection);box-shadow:inset 0 0 0 1px var(--border)}
+.bot-group>h2{padding:4px 0 0}
+.bot-section-toggle{display:flex;align-items:center;gap:6px;width:100%;min-width:0;min-height:32px;padding:6px 9px;border-radius:var(--radius-control);text-align:left}
+.bot-section-toggle:hover{color:var(--text);background:var(--selection)}
+.bot-section-toggle>svg{flex-shrink:0}.bot-section-toggle .section-expanded{transform:rotate(90deg)}
+.bot-section-count{margin-left:auto;font-variant-numeric:tabular-nums}
+.section-unread{width:6px;height:6px;border-radius:50%;background:var(--text-faint);flex-shrink:0}
+.bot-drop-empty{min-height:32px;border-radius:var(--radius-control);margin:2px 4px 6px}
+.bot-list-compact{padding:4px 8px;gap:6px}
+.bot-list-compact .bot-row-wrap .bot-row{padding:6px;min-height:56px;justify-content:center}
+.bot-list-compact .bot-row-copy{display:none}
+.bot-list-compact .bot-group-custom{border-top:1px solid var(--border);padding-top:6px}
+.bot-list-compact .bot-unread{right:5px;top:8px;transform:none;box-shadow:0 0 0 2px var(--bg-secondary)}
+.bot-list-compact .bot-row-wrap:hover .bot-unread,.bot-list-compact .bot-row-wrap:focus-within .bot-unread,.bot-list-compact .bot-row-wrap.menu-open .bot-unread{opacity:1}
+.bot-list-compact .sidebar-notice{position:fixed;left:80px;bottom:16px;max-width:260px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:var(--radius-surface);z-index:20}
+
+/* Headers retain the full model; roster rows expose it through tooltips. */
+.bot-row-name>.truncate{min-width:0}
+.bot-model-badge{display:inline-flex;align-items:center;gap:4px;min-width:0;max-width:60%;flex-shrink:0;margin-left:auto;padding:0 4px;border:1px solid var(--border);border-radius:var(--radius-control);background:color-mix(in srgb,var(--selection) 45%,var(--bg-secondary));color:var(--text-secondary);font-size:10px;font-weight:400;line-height:18px;white-space:nowrap}
+.bot-model-badge .provider-logo{width:12px;height:12px}
+
+.bot-list>.bot-list-label{font-size:11px;color:var(--text-faint);padding:0 0 4px;font-weight:500}
+.bot-group-custom,.bot-list:not(.bot-list-compact) .bot-group-headed{margin-top:12px}
+.bot-list>.bot-list-label+.bot-group-headed{margin-top:0}
+.bot-row-pin{color:var(--text-faint);flex-shrink:0}
+.roster-header-actions .icon-button{background:transparent;border-radius:5px;color:var(--text-secondary)}
+.roster-header-actions .icon-button:hover{background:var(--selection);color:var(--text)}
+.chat-model-control{display:inline-flex;max-width:145px;border-radius:4px}
+.chat-model-control .bot-model-badge{max-width:100%;padding:2px 6px}
+@media(max-width:420px){.chat-model-control{max-width:92px}}
+
+.modal .bot-list>.bot-list-label{display:none}
+
+/* Indicators overlay the row; fading and hover never change its geometry. */
+.bot-list:not(.bot-list-compact) .bot-unread{right:19px;top:50%;bottom:auto;transform:translate(50%,-50%)}
+.bot-list:not(.bot-list-compact) .bot-row-wrap:has(.bot-unread):not(:hover):not(:focus-within):not(.menu-open) .bot-row-copy{mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent calc(100% - 14px))}
+@media(hover:hover){.bot-list:not(.bot-list-compact) .bot-row-wrap:has(.bot-row-more):is(:hover,:focus-within,.menu-open) .bot-row-copy{mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent calc(100% - 28px));text-overflow:clip}}
+
+/* Conversation links sit below the row so its unread dot and actions stay centered. */
+.bot-sidebar-item{min-width:0;flex-shrink:0}
+.bot-conversation-rows{display:flex;flex-direction:column;margin:3px 8px 9px 26px;padding-left:14px;border-left:1px solid var(--border);gap:2px}
+.bot-conversation-rows button{display:flex;min-width:0;width:100%;padding:7px 9px;border-radius:5px;color:var(--text-secondary);font-size:12px;line-height:18px;text-align:left}
+.bot-conversation-rows button span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bot-conversation-rows button:hover,.bot-conversation-rows button[aria-current=page]{background:var(--selection);color:var(--text)}
+.bot-conversation-rows .bot-conversations-toggle{font-size:11px;color:var(--text-faint)}
+
+/* Rows scroll under a pinned "Bots" label; an edge appears only once the list has scrolled. */
+.bot-list>.bot-list-label{position:sticky;top:0;z-index:4;flex-shrink:0;background:var(--bg-secondary)}
+.bot-list>.bot-list-label::after{content:'';position:absolute;inset:100% 0 auto;height:14px;border-top:1px solid var(--border);background:linear-gradient(var(--bg-secondary),transparent);opacity:0;transition:opacity 120ms ease;pointer-events:none}
+.bot-list.is-scrolled>.bot-list-label::after{opacity:1}
+.bot-list-compact.is-scrolled,.modal .bot-list.is-scrolled{box-shadow:0 -1px 0 var(--border)}
+@media(prefers-reduced-motion:reduce){.bot-list>.bot-list-label::after{transition:none}}
+
+/* The archive control overlays the row's right edge so showing it never reflows the title. */
+.bot-conversation-row{position:relative;min-width:0}
+.bot-conversation-rows .bot-conversation-open{padding-right:32px}
+.bot-conversation-row:hover .bot-conversation-open{background:var(--selection);color:var(--text)}
+.bot-conversation-rows .bot-conversation-archive{position:absolute;top:50%;right:4px;width:24px;height:24px;padding:0;align-items:center;justify-content:center;transform:translateY(-50%);color:var(--text-faint);background:transparent}
+.bot-conversation-rows .bot-conversation-archive:hover,.bot-conversation-rows .bot-conversation-archive:focus-visible{color:var(--text);background:var(--bg)}
+.bot-conversation-rows .bot-conversation-archive:disabled{opacity:.5}
+@media(hover:hover){.bot-conversation-row:not(:hover):not(:focus-within) .bot-conversation-archive{opacity:0}}
+.bot-conversations-error{margin:2px 9px;color:var(--error);font-size:11px}

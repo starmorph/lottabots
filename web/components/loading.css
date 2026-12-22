@@ -1,0 +1,5 @@
+.loading-indicator{display:inline-block;flex-shrink:0;vertical-align:middle;animation:loading-turn 900ms linear infinite}
+.loading-label{display:inline-flex;align-items:center;justify-content:inherit;gap:8px}
+.loading-image{display:inline-flex;align-items:center;justify-content:center}
+@keyframes loading-turn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.loading-indicator{animation:none}}

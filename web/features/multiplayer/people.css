@@ -1,0 +1,442 @@
+.people-directory {
+  max-width: 640px;
+  margin-inline: auto;
+}
+.people-directory .people-search {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+}
+.people-directory .people-search > svg {
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+.people-list,
+.people-bot-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.people-list li + li .people-row {
+  box-shadow: inset 0 1px 0 var(--border);
+}
+.people-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 10px;
+  text-align: left;
+  border-radius: var(--radius-control);
+}
+.people-list li .people-row:hover,
+.people-list li:hover + li .people-row {
+  box-shadow: none;
+}
+.people-row:hover {
+  background: var(--bg-secondary);
+}
+.people-row .people-initial {
+  width: 30px;
+  height: 30px;
+  font-size: 11px;
+}
+.people-row-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.people-row-meta {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.people-directory button:focus-visible,
+.people-directory input:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+/* The search box draws its own focus state; a ring on the inner input doubles the border. */
+.people-directory .people-search input {
+  appearance: none;
+}
+.people-directory .people-search input:focus-visible {
+  outline: none;
+}
+.people-directory .people-search input::-webkit-search-cancel-button {
+  display: none;
+}
+.people-directory .people-search:focus-within {
+  border-color: var(--text-secondary);
+}
+.people-list[data-searching='true'] {
+  opacity: 0.6;
+  transition: opacity 120ms ease;
+}
+.people-profile-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.people-profile-heading .people-initial {
+  width: 44px;
+  height: 44px;
+  font-size: 15px;
+}
+.multiplayer-content .people-profile-heading h2 {
+  flex: 1;
+  min-width: 0;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+.people-section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  flex-wrap: wrap;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.multiplayer-content .people-section-heading h3 {
+  font-size: 13px;
+  font-weight: 600;
+}
+.people-section-heading h3 span {
+  margin-left: 4px;
+  color: var(--text-secondary);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.people-section-heading p {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.people-bot-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+}
+.people-bot-row + .people-bot-row {
+  border-top: 1px solid var(--border);
+}
+.people-bot-copy {
+  flex: 1;
+  min-width: 0;
+}
+.people-bot-copy h4 {
+  font-size: 14px;
+  font-weight: 500;
+}
+.people-bot-copy p {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.people-bot-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.people-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 32px 20px;
+  text-align: center;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-surface);
+}
+.people-empty > svg {
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+.multiplayer-content .people-empty h3 {
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.people-empty p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+.people-sharing {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+  margin-bottom: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-surface);
+}
+.people-sharing-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.multiplayer-content .people-sharing-heading h3 {
+  font-size: 14px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.people-note {
+  font-size: 13px;
+  color: var(--text-secondary);
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+@media (max-width: 600px) {
+  .people-bot-row {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .people-bot-actions {
+    width: 100%;
+    padding-left: 52px;
+  }
+  .people-bot-copy p {
+    white-space: normal;
+  }
+  .people-sharing {
+    padding: 12px;
+  }
+}
+.people-recent {
+  margin-bottom: 20px;
+}
+.multiplayer-content .people-recent h3 {
+  padding: 0 10px 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.people-recent-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.people-recent-copy .people-row-name {
+  flex: none;
+}
+.people-recent-preview {
+  font-size: 12px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.people-unread-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--text);
+}
+.people-row-with-action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 12px;
+  border-radius: var(--radius-control);
+}
+/* The whole row, Message button included, is one hover target. */
+.people-row-with-action:hover,
+.people-row-with-action:focus-within {
+  background: var(--bg-secondary);
+}
+.people-row-with-action .people-row {
+  flex: 1;
+  min-width: 0;
+}
+.people-row-with-action .people-row:hover {
+  background: transparent;
+}
+.people-list li + li.people-row-with-action .people-row {
+  box-shadow: none;
+}
+.people-list li + li.people-row-with-action {
+  box-shadow: inset 0 1px 0 var(--border);
+}
+.people-list li.people-row-with-action:hover,
+.people-list li.people-row-with-action:focus-within,
+.people-list li.people-row-with-action:hover + li.people-row-with-action,
+.people-list li.people-row-with-action:focus-within + li.people-row-with-action {
+  box-shadow: none;
+}
+.people-message {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.people-quick-message {
+  display: grid;
+  gap: 8px;
+  margin: -8px 0 28px;
+  padding: 12px 12px 10px;
+  border-radius: 18px;
+  background: var(--bg-secondary);
+}
+.people-quick-line {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+.people-quick-line textarea {
+  flex: 1;
+  min-height: 34px;
+  max-height: 160px;
+  padding: 6px 2px;
+  border: 0;
+  resize: none;
+  background: transparent;
+  font-size: 15px;
+  line-height: 1.45;
+  outline: none;
+  field-sizing: content;
+}
+.people-quick-send {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--text);
+  color: var(--bg);
+}
+.people-quick-send:disabled {
+  opacity: 0.35;
+}
+.people-quick-last,
+.people-quick-hint {
+  font-size: 12px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .people-message span {
+    display: none;
+  }
+}
+
+/* Comfortable scale: People is a page you read and act on, not a dense picker. */
+.people-directory {
+  max-width: 880px;
+  padding-top: 12px;
+}
+.people-directory .people-search {
+  min-height: 48px;
+  padding: 10px 16px;
+  margin-bottom: 16px;
+}
+.people-directory .people-search input {
+  font-size: 16px;
+}
+.people-row {
+  min-height: 68px;
+  gap: 16px;
+  padding: 12px 14px;
+}
+.people-row .people-initial,
+.people-recent-row .people-initial {
+  width: 42px;
+  height: 42px;
+  font-size: 14px;
+}
+.people-row-name {
+  font-size: 16px;
+}
+.people-row-meta {
+  font-size: 13px;
+}
+.people-recent-preview {
+  font-size: 14px;
+}
+.multiplayer-content .people-recent h3 {
+  padding: 0 14px 8px;
+  font-size: 13px;
+}
+.people-recent {
+  margin-bottom: 28px;
+}
+.people-message {
+  min-height: 38px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+.people-recent-row .people-chat-faces {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 66px;
+}
+.people-recent-row .people-chat-faces .people-initial {
+  width: 36px;
+  height: 36px;
+  font-size: 12px;
+  border: 2px solid var(--bg);
+}
+.people-recent-row .people-chat-faces .people-initial + .people-initial {
+  margin-left: -6px;
+}
+.people-recent-row > .people-initial {
+  margin-right: 24px;
+}
+.people-profile-heading .people-initial {
+  width: 56px;
+  height: 56px;
+  font-size: 18px;
+}
+.multiplayer-content .people-profile-heading h2 {
+  font-size: 26px;
+}
+.people-quick-line textarea {
+  font-size: 16px;
+}
+.people-quick-last,
+.people-quick-hint {
+  font-size: 13px;
+}
+.people-bot-copy h4 {
+  font-size: 15px;
+}
+.people-bot-copy p {
+  font-size: 13px;
+}
+@media (max-width: 700px) {
+  .people-directory {
+    padding-top: 0;
+  }
+  .people-row {
+    min-height: 60px;
+    padding: 10px 8px;
+  }
+  .people-row .people-initial,
+  .people-recent-row .people-initial {
+    width: 36px;
+    height: 36px;
+  }
+  .people-message {
+    padding: 0 10px;
+  }
+}

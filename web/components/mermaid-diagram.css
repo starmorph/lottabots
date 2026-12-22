@@ -1,0 +1,151 @@
+.mermaid-diagram {
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-surface);
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+}
+.mermaid-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.mermaid-toolbar button {
+  text-decoration: underline;
+  cursor: pointer;
+}
+.mermaid-diagram iframe {
+  width: 100%;
+  border: 0;
+  min-height: 40px;
+}
+/* Diagrams use the available transcript width instead of prose's intrinsic width. */
+.message-content:has(.mermaid-diagram),
+.message-body > .message-bubble:has(.mermaid-diagram) {
+  width: 100%;
+  max-width: 100%;
+}
+.message-body.has-actions:has(.mermaid-diagram) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.message-body:has(.mermaid-diagram) .message-actions {
+  grid-column: 1;
+  grid-row: 2;
+  justify-self: end;
+}
+.message-body:has(.mermaid-diagram) .message-reactions {
+  grid-row: 3;
+}
+.message-body:has(.mermaid-diagram) .reaction-error {
+  grid-row: 4;
+}
+.mermaid-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mermaid-controls button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  white-space: nowrap;
+}
+.mermaid-frame {
+  min-width: 0;
+}
+.mermaid-frame > p {
+  padding: 8px 12px;
+  font-size: 13px;
+}
+.mermaid-frame > pre {
+  margin: 0;
+  padding: 12px;
+  overflow: auto;
+}
+.mermaid-canvas iframe {
+  border: 0;
+  transform-origin: top left;
+}
+.modal.mermaid-preview-modal {
+  width: calc(100vw - 32px);
+  height: calc(100dvh - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow: hidden;
+}
+.modal.mermaid-preview-modal[open] {
+  display: flex;
+  flex-direction: column;
+}
+.mermaid-preview-modal > div:first-child {
+  flex-shrink: 0;
+  padding: 16px 20px;
+}
+.mermaid-preview-modal > div:nth-child(2) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.mermaid-preview-controls {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.mermaid-preview-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: var(--radius-control);
+  background: var(--bg-secondary);
+}
+.mermaid-preview-controls button:disabled {
+  opacity: 0.4;
+}
+.mermaid-preview-controls output {
+  min-width: 44px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.mermaid-preview-controls > span {
+  margin-left: auto;
+  color: var(--text-secondary);
+}
+.mermaid-preview-viewport {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+@media (max-width: 700px) {
+  .mermaid-toolbar {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .mermaid-controls {
+    margin-left: auto;
+  }
+  .mermaid-preview-controls > span {
+    display: none;
+  }
+  .modal.mermaid-preview-modal {
+    width: calc(100vw - 16px);
+    height: calc(100dvh - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+}

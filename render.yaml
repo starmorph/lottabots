@@ -1,0 +1,213 @@
+# Create one workspace key before deploying. See docs/install.md#render-api-key-permissions.
+previews:
+  generation: off
+projects:
+  - name: render-bots
+    environments:
+      - name: production
+        services:
+          - type: pserv
+            name: render-bots-team
+            runtime: node
+            region: oregon
+            plan: starter
+            numInstances: 1
+            autoDeployTrigger: off
+            buildCommand: npm ci --include=dev
+            startCommand: node src/installation/private.ts
+            envVars:
+              - key: NODE_VERSION
+                value: '24'
+              - key: PORT
+                value: '10000'
+              - key: TENANCY_ADMIN_DATABASE_URL
+                fromDatabase:
+                  name: render-bots-db
+                  property: connectionString
+              - key: SETUP_CODE
+                generateValue: true
+              - key: TEAM_SECRET
+                generateValue: true
+              - key: RUNTIME_PASSWORD
+                generateValue: true
+              - key: WRITER_PASSWORD
+                generateValue: true
+          - type: pserv
+            name: render-bots-vault
+            runtime: docker
+            region: oregon
+            plan: starter
+            numInstances: 1
+            dockerfilePath: ./infra/openbao/Dockerfile
+            dockerContext: ./infra/openbao
+            autoDeployTrigger: off
+            disk:
+              name: render-bots-vault-data
+              mountPath: /var/data/openbao
+              sizeGB: 1
+            envVars:
+              # Preserve these for the lifetime of the disk.
+              - key: BOT_VAULT_SEAL_SEED
+                generateValue: true
+              - key: BOT_VAULT_SECRET_ID
+                generateValue: true
+              - key: BOT_VAULT_OPERATOR_SECRET_ID
+                generateValue: true
+              - key: BOT_VAULT_WORKER_SECRET_ID
+                generateValue: true
+              - key: BOT_VAULT_WEB_PIN
+                generateValue: true
+              - key: BOT_VAULT_WORKER_PIN
+                generateValue: true
+          - type: web
+            name: render-bots-app
+            runtime: node
+            region: oregon
+            plan: 1c-2g
+            numInstances: 1
+            autoDeployTrigger: off
+            buildCommand: npm ci --include=dev && npm run build
+            startCommand: node src/hosted.ts
+            healthCheckPath: /setup-health
+            disk:
+              name: deployment-lock
+              mountPath: /var/data/render-bots-deploy
+              sizeGB: 1
+            envVars:
+              - key: NODE_VERSION
+                value: '24'
+              - key: NODE_ENV
+                value: production
+              - key: BOT_VAULT_ENABLED
+                value: 'true'
+              - key: BOT_VAULT_HOST
+                fromService:
+                  type: pserv
+                  name: render-bots-vault
+                  property: host
+              - key: BOT_VAULT_TLS_PIN
+                fromService:
+                  type: pserv
+                  name: render-bots-vault
+                  envVarKey: BOT_VAULT_WEB_PIN
+              - key: BOT_VAULT_SECRET_ID
+                fromService:
+                  type: pserv
+                  name: render-bots-vault
+                  envVarKey: BOT_VAULT_SECRET_ID
+              - key: MULTI_USER
+                value: 'true'
+              - key: TEAM_KEYS
+                value: 'true'
+              - key: DATABASE_SCHEMA
+                value: bots_private
+              - key: TEAM_SERVICE
+                fromService:
+                  type: pserv
+                  name: render-bots-team
+                  property: hostport
+              - key: TEAM_SECRET
+                fromService:
+                  type: pserv
+                  name: render-bots-team
+                  envVarKey: TEAM_SECRET
+              - key: RUNTIME_PASSWORD
+                fromService:
+                  type: pserv
+                  name: render-bots-team
+                  envVarKey: RUNTIME_PASSWORD
+              - key: TEAM_DATABASE_HOST
+                fromDatabase:
+                  name: render-bots-db
+                  property: host
+              - key: BOTS_DATABASE_NAME
+                fromDatabase:
+                  name: render-bots-db
+                  property: database
+              - key: RENDER_API_KEY
+                fromService:
+                  type: workflow
+                  name: render-bots-tasks
+                  envVarKey: RENDER_API_KEY
+              - key: GUIDED_TEAM_SETUP
+                value: 'true'
+              - key: WORKFLOW_SLUG
+                fromService:
+                  type: workflow
+                  name: render-bots-tasks
+                  property: slug
+              - key: BRIDGE_SECRET
+                fromService:
+                  type: workflow
+                  name: render-bots-tasks
+                  envVarKey: BRIDGE_SECRET
+              # Starts off. Only the installation owner can enable tasks in Team setup.
+              - key: EXECUTION_ENABLED
+                value: 'owner'
+              - key: AGENT_PREWARM_ENABLED
+                value: 'false'
+              - key: ROUTINES_ENABLED
+                value: 'false'
+              - key: DURABLE_RESULT_STORAGE_ENABLED
+                value: 'true'
+              - key: HOSTED_OVERLAP_ENABLED
+                value: 'false'
+          - type: workflow
+            name: render-bots-tasks
+            runtime: node
+            region: oregon
+            autoDeployTrigger: off
+            buildCommand: npm ci --include=dev && npm run check:agent-contracts && npm run build:agent
+            startCommand: node src/workflows.ts
+            envVars:
+              - key: NODE_VERSION
+                value: '24'
+              - key: NODE_ENV
+                value: production
+              - key: BOT_VAULT_HOST
+                fromService:
+                  type: pserv
+                  name: render-bots-vault
+                  property: host
+              - key: BOT_VAULT_TLS_PIN
+                fromService:
+                  type: pserv
+                  name: render-bots-vault
+                  envVarKey: BOT_VAULT_WORKER_PIN
+              - key: BOT_VAULT_WORKER_SECRET_ID
+                fromService:
+                  type: pserv
+                  name: render-bots-vault
+                  envVarKey: BOT_VAULT_WORKER_SECRET_ID
+              - key: SANDBOX_AGENT_BUNDLE
+                value: dist/sandbox-agent.mjs
+              - key: RESULT_DATABASE_SCHEMA
+                value: bots_private
+              - key: AGENT_RUNTIME
+                value: sandbox
+              - key: RENDER_API_KEY
+                sync: false
+              - key: BRIDGE_SECRET
+                generateValue: true
+              - key: WRITER_PASSWORD
+                fromService:
+                  type: pserv
+                  name: render-bots-team
+                  envVarKey: WRITER_PASSWORD
+              - key: RESULT_PRIVATE_HOST
+                fromDatabase:
+                  name: render-bots-db
+                  property: host
+              - key: BOTS_DATABASE_NAME
+                fromDatabase:
+                  name: render-bots-db
+                  property: database
+        databases:
+          - name: render-bots-db
+            region: oregon
+            plan: 0.5c-1g
+            postgresMajorVersion: '18'
+            databaseName: render_bots
+            user: render_bots
+            diskSizeGB: 15
+            ipAllowList: []

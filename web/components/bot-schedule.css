@@ -1,0 +1,126 @@
+.bot-schedule {
+  padding: 14px;
+  background: var(--bg-secondary);
+  border: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+  border-radius: var(--radius-surface);
+  font-size: 12px;
+  min-width: 0;
+}
+.schedule-heading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+.schedule-heading h3 {
+  font-size: 12px;
+  font-weight: 500;
+}
+.schedule-heading > span {
+  margin-left: auto;
+  color: var(--text-secondary);
+  font-size: 10px;
+}
+.schedule-heading > .routines-icon {
+  width: 24px;
+  height: 24px;
+}
+.bot-schedule .schedule-empty {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 9px;
+  text-align: center;
+  padding: 20px 2px;
+}
+.bot-schedule .schedule-empty > svg {
+  color: var(--text-secondary);
+  margin-bottom: 2px;
+}
+.bot-schedule .schedule-empty h4 {
+  font-size: 12px;
+  font-weight: 500;
+}
+.bot-schedule .schedule-empty p {
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  max-width: 240px;
+}
+.schedule-counts {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding-top: 12px;
+  margin-top: 12px;
+  border-top: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 10px;
+}
+.schedule-counts > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.schedule-group-heading {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-weight: 400;
+  margin: 14px 0 9px;
+}
+.bot-schedule .routine-card {
+  background: var(--bg);
+  border-color: color-mix(in srgb, var(--border) 70%, transparent);
+  border-radius: var(--radius-surface);
+}
+.bot-schedule .routine-title h4 {
+  font-size: 12px;
+}
+.bot-schedule .routine-schedule {
+  font-size: 11px;
+}
+.bot-schedule .routines-setup {
+  padding: 0;
+  border: 0;
+  font-size: 10px;
+  margin: 10px 0;
+}
+.bot-schedule .routine-list:empty {
+  display: none;
+}
+.schedule-loading {
+  color: var(--text-secondary);
+  font-size: 11px;
+  margin: 14px 0;
+}
+.schedule-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 9px 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.schedule-notice > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--error);
+}
+.schedule-notice button {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (pointer: coarse) {
+  .schedule-heading > .routines-icon {
+    width: 36px;
+    height: 36px;
+  }
+  .schedule-notice button {
+    min-height: 36px;
+  }
+}

@@ -1,0 +1,7 @@
+.webhook-message { min-width: 0; }
+.webhook-source { display: block; margin-bottom: 8px; font-size: 12px; font-weight: 600; }
+.webhook-payload { margin-top: 12px; border-top: 1px solid currentColor; padding-top: 8px; }
+.webhook-payload summary { width: fit-content; cursor: pointer; font-size: 13px; font-weight: 500; }
+.webhook-payload summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.webhook-payload p { margin: 8px 0; font-size: 12px; }
+.webhook-payload pre { margin: 8px 0 0; max-height: 320px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; line-height: 1.5; font-family: monospace; }

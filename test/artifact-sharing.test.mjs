@@ -1,0 +1,135 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { once } from 'node:events';
+import { testStore } from './database.mjs';
+import { testTenancy } from './tenancy-database.mjs';
+import { createApp } from '../src/server.ts';
+import { createGateway } from '../src/hosted/gateway.ts';
+import { ArtifactSharing, readSharedArtifact } from '../src/artifact-sharing/sharing.ts';
+
+const secret = 's'.repeat(40);
+const deps = { dispatch: async () => { throw new Error('Unexpected dispatch'); }, terminate: async () => {} };
+const listen = async server => { server.listen(0, '127.0.0.1'); await once(server, 'listening'); return `http://127.0.0.1:${server.address().port}`; };
+const token = url => new URL(url).pathname.split('/').at(-1);
+
+test('HTTP sharing: explicit publication, safe public page, immutable downloads, revoke and re-share', async t => {
+  const store = await testStore();
+  const config = { port: 0, seconds: 600, publicUrl: 'https://bots.example', appUrl: 'https://bots.example', bridgeSecret: secret, password: 'test-password-long', agentConfigured: true };
+  const app = await createApp(config, deps, store);
+  const base = await listen(app.server);
+  t.after(async () => { await app.close(); await store.close(); });
+  const call = (path, method = 'GET', cookie, body) => fetch(base + path, { method, headers: { ...(method === 'GET' ? {} : { Origin: config.appUrl, 'Content-Type': 'application/json' }), ...(cookie ? { Cookie: cookie } : {}) }, body: body === undefined ? undefined : JSON.stringify(body) });
+  const login = await call('/login', 'POST', undefined, { password: config.password });
+  const cookie = login.headers.get('set-cookie').split(';')[0];
+  const content = '# Research report\n\n**Finished work**\n\n<script>alert(1)</script>\n\n![tracker](https://tracker.example/pixel)\n\n[bad](javascript:alert(1))';
+  const artifact = await store.saveArtifact({ name: 'report.md', content, mime: 'text/markdown', description: '<img src=x onerror=alert(1)>' });
+  const hidden = await store.saveArtifact({ name: 'private.md', content: 'Never shared' });
+  const endpoint = `/api/artifacts/${artifact.id}/share`;
+  assert.equal((await call(endpoint, 'POST', undefined, {})).status, 401);
+  assert.equal((await fetch(base + endpoint, { method: 'POST', headers: { Cookie: cookie, Origin: 'https://evil.example', 'Content-Type': 'application/json' }, body: '{}' })).status, 403);
+  assert.deepEqual(await (await call(endpoint, 'GET', cookie)).json(), { share: null });
+  const shared = await (await call(endpoint, 'POST', cookie, {})).json();
+  assert.match(shared.share.url, /^https:\/\/bots.example\/share\//);
+  const path = new URL(shared.share.url).pathname;
+  assert.deepEqual(await (await call(endpoint, 'POST', cookie, {})).json(), shared, 'creation is idempotent');
+  const page = await call(path); assert.equal(page.status, 200);
+  assert.equal(page.headers.get('cache-control'), 'no-store');
+  assert.equal(page.headers.get('referrer-policy'), 'no-referrer');
+  assert.match(page.headers.get('content-security-policy'), /default-src 'none'/);
+  assert.match(page.headers.get('x-robots-tag'), /noindex/);
+  const html = await page.text();
+  assert.match(html, /<h1>Research report<\/h1>/); assert.match(html, /<strong>Finished work<\/strong>/);
+  assert.match(html, /Download file/); assert.doesNotMatch(html, /<script|onerror=alert\(1\)>|https:\/\/tracker|javascript:/);
+  assert.doesNotMatch(html, new RegExp(hidden.id)); assert.doesNotMatch(html, /Never shared/);
+  const downloaded = await call(path + '/file');
+  assert.equal(await downloaded.text(), content); assert.match(downloaded.headers.get('content-disposition'), /^attachment/);
+  assert.equal((await call(path + '/preview')).status, 404);
+  assert.equal((await call(`/api/artifacts/${artifact.id}/file`)).status, 401);
+  assert.equal((await call('/share/' + artifact.id)).status, 404);
+  assert.equal((await call(path.slice(0, -5) + 'xxxxx')).status, 404);
+  assert.equal((await call(path, 'POST', undefined, {})).status, 404);
+  for (const value of [await store.artifact(artifact.id), await store.artifacts(), await (await call('/api/state', 'GET', cookie)).json()])
+    assert.doesNotMatch(JSON.stringify(value), /publicShare|\/share\/|"token"/);
+  const revoked = await call(endpoint, 'DELETE', cookie, {}); assert.equal(revoked.status, 200);
+  for (const suffix of ['', '/file', '/preview']) assert.equal((await call(path + suffix)).status, 404);
+  const replacement = await (await call(endpoint, 'POST', cookie, {})).json();
+  assert.notEqual(replacement.share.url, shared.share.url);
+  assert.equal((await call(path)).status, 404);
+  assert.equal((await call(new URL(replacement.share.url).pathname)).status, 200);
+});
+
+test('share links survive cold storage replacement and key rotation invalidates them', async () => {
+  const id = randomUUID();
+  let store = await testStore(id);
+  const artifact = await store.saveArtifact({ name: 'report.txt', content: 'Durable output' });
+  const share = await new ArtifactSharing(store, secret, 'https://bots.example').create(artifact.id);
+  await store.close();
+  store = await testStore(id);
+  const sharing = new ArtifactSharing(store, secret, 'https://bots.example');
+  assert.deepEqual(await sharing.state(artifact.id), share);
+  assert.equal((await readSharedArtifact(store, secret, token(share.share.url))).content.toString(), 'Durable output');
+  await assert.rejects(readSharedArtifact(store, 'rotated-secret', token(share.share.url)));
+  assert.deepEqual(await new ArtifactSharing(store, 'rotated-secret', 'https://bots.example').state(artifact.id), { share: null });
+  await sharing.revoke(artifact.id);
+  await assert.rejects(readSharedArtifact(store, secret, token(share.share.url)));
+});
+
+test('tenant links work anonymously without opening runtimes and fail across workspaces or revoked membership', async t => {
+  const f = await testTenancy(t);
+  const artifact = await f.A.saveArtifact({ name: 'tenant.txt', content: 'Only this artifact' });
+  const sharing = new ArtifactSharing(f.A, secret, 'https://bots.example', f.a);
+  const state = await f.A.transaction(async () => { await f.store.assertMembership(f.a); return sharing.create(artifact.id); });
+  await assert.rejects(new ArtifactSharing(f.B, secret, 'https://bots.example', f.b).create(artifact.id));
+  await assert.rejects(readSharedArtifact(f.B, secret, token(state.share.url)));
+  const app = await createApp({ port: 0, seconds: 600, appUrl: 'https://bots.example', publicUrl: 'https://bots.example', bridgeSecret: secret, agentConfigured: true, multiUser: true, secureCookies: true, oidc: { issuer: 'https://identity.example', clientId: 'bots', redirectUri: 'https://bots.example/api/auth/callback' } }, deps, f.store);
+  const base = await listen(app.server); t.after(() => app.close());
+  const path = new URL(state.share.url).pathname;
+  assert.equal((await fetch(base + path)).status, 200);
+  assert.equal(await (await fetch(base + path + '/file')).text(), 'Only this artifact');
+  assert.equal(app.apps.size, 0, 'public reads do not initialize workspace runtimes');
+  await f.revoke(f.a);
+  assert.equal((await fetch(base + path)).status, 404);
+  assert.equal((await fetch(base + path + '/file')).status, 404);
+});
+
+test('gateway routes anonymous share pages and downloads to the runtime', async t => {
+  const store = await testStore();
+  const artifact = await store.saveArtifact({ name: 'hello.txt', content: 'Through the gateway' });
+  const sharing = new ArtifactSharing(store, secret, 'https://bots.example');
+  const shared = await sharing.create(artifact.id);
+  const app = await createApp({ port: 0, seconds: 600, publicUrl: 'https://bots.example', bridgeSecret: secret, password: 'long-test-password', agentConfigured: true }, deps, store);
+  await listen(app.server);
+  const gateway = createGateway({ ready: () => true, runtimePort: () => app.server.address().port, frontendPort: () => 1 });
+  const base = await listen(gateway);
+  t.after(async () => { gateway.closeAllConnections(); await new Promise(resolve => gateway.close(resolve)); await app.close(); await store.close(); });
+  const path = new URL(shared.share.url).pathname;
+  assert.equal((await fetch(base + path)).status, 200);
+  assert.equal(await (await fetch(base + path + '/file')).text(), 'Through the gateway');
+});
+
+test('draft revisions preserve immutable bytes; explicit publication atomically advances the stable link', async t => {
+  const store = await testStore(); t.after(()=>store.close());
+  const sharing = new ArtifactSharing(store, secret, 'https://bots.example');
+  const first = await store.saveArtifact({ name:'brief.md', mime:'text/markdown', content:'Published first' });
+  const initial = await sharing.create(first.id);
+  const second = await store.saveArtifact({ name:'brief.md', mime:'text/markdown', content:'Private second', replacesArtifactId:first.id });
+  assert.equal(second.seriesId, first.id); assert.equal(second.version,2);
+  assert.equal((await readSharedArtifact(store,secret,token(initial.share.url))).content.toString(),'Published first');
+  assert.deepEqual(await sharing.create(second.id),initial,'opening or creating sharing for a draft does not publish it');
+  const published = await sharing.publish(second.id,first.id);
+  assert.equal(published.share.url,initial.share.url); assert.equal(published.share.publishedVersion,2);
+  assert.equal((await readSharedArtifact(store,secret,token(initial.share.url))).content.toString(),'Private second');
+  assert.equal((await store.artifact(first.id,true)).content.toString(),'Published first');
+  assert.deepEqual(await sharing.publish(second.id,first.id),published,'retrying the same publication is idempotent');
+  const third = await store.saveArtifact({ name:'brief.md',mime:'text/markdown',content:'Third',replacesArtifactId:second.id });
+  await assert.rejects(sharing.publish(third.id,first.id),/changed/);
+  assert.equal((await readSharedArtifact(store,secret,token(initial.share.url))).id,second.id);
+  await assert.rejects(sharing.publish(first.id,second.id),/newer/);
+  await assert.rejects(store.saveArtifact({name:'wrong.csv',mime:'text/csv',content:'x',replacesArtifactId:first.id}),/same bot and file format/);
+  await sharing.revoke(third.id);
+  await assert.rejects(readSharedArtifact(store,secret,token(initial.share.url)));
+  const replacement=await sharing.create(third.id);
+  assert.notEqual(replacement.share.url,initial.share.url);
+  assert.equal((await readSharedArtifact(store,secret,token(replacement.share.url))).id,third.id);
+});

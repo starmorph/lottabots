@@ -1,0 +1,459 @@
+.people-chat .people-chat-heading {
+  gap: 12px;
+}
+.people-chat-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+.people-chat-identity > div {
+  min-width: 0;
+}
+.people-chat-identity h1 {
+  font-family: var(--font-brand);
+  font-size: 16px;
+  line-height: 21px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.people-chat-identity p {
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--text-secondary);
+}
+.people-chat-faces {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.people-chat-faces .people-initial {
+  width: 30px;
+  height: 30px;
+  font-size: 11px;
+  border: 2px solid var(--bg);
+}
+.people-chat-faces .people-initial + .people-initial {
+  margin-left: -10px;
+}
+.people-chat-bots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.people-bot-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 12px 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--text);
+  white-space: nowrap;
+}
+.people-bot-chip:hover:not(:disabled) {
+  background: var(--bg-secondary);
+}
+.people-bot-chip:disabled {
+  color: var(--text-secondary);
+  cursor: default;
+}
+.people-bot-chip .avatar.pixel-avatar {
+  width: 20px;
+  height: 20px;
+}
+.people-bot-chip.working .avatar {
+  animation: people-chip-pulse 1.4s ease-in-out infinite;
+}
+.people-add-bot {
+  padding: 0 10px;
+  border-style: dashed;
+  color: var(--text-secondary);
+}
+@keyframes people-chip-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+.people-chat .shared-chat-author .people-initial {
+  width: 22px;
+  height: 22px;
+  font-size: 9px;
+}
+.people-chat .shared-chat-author .avatar.pixel-avatar {
+  width: 22px;
+  height: 22px;
+}
+.people-chat .people-person.from-bot .message-bubble {
+  background: var(--bg-secondary);
+  box-shadow: none;
+}
+.people-mention {
+  display: inline-block;
+  padding: 0 7px;
+  border-radius: 7px;
+  font-weight: 550;
+  background: color-mix(in srgb, var(--on-avatar) 82%, transparent);
+  color: var(--conversation-accent);
+}
+.people-reply {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 4px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  border-radius: var(--radius-control);
+}
+.people-reply:hover {
+  color: var(--text);
+}
+.people-event {
+  margin: 0;
+}
+.people-bot-status {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.people-typing {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.typing-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+.typing-dots > span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.35;
+  animation: typing-dot 1.2s ease-in-out infinite;
+}
+.typing-dots > span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing-dots > span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes typing-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .typing-dots > span {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+.people-chat-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 12vh auto 0;
+  text-align: center;
+}
+.people-chat-empty .people-chat-faces .people-initial {
+  width: 56px;
+  height: 56px;
+  font-size: 18px;
+}
+.people-chat-empty .people-chat-faces .people-initial + .people-initial {
+  margin-left: -18px;
+}
+.people-chat-empty h2 {
+  font-family: var(--font-brand);
+  font-size: 24px;
+}
+.people-chat-empty p {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+.people-chat .composer {
+  position: relative;
+}
+.people-chat .attachment-control {
+  display: none;
+}
+/* The hidden attach button normally fills this inset; keep text off the curve. */
+.people-chat .composer-line textarea {
+  padding-left: 12px;
+}
+.people-mention-menu {
+  position: absolute;
+  left: 12px;
+  bottom: calc(100% + 8px);
+  z-index: 5;
+  width: min(260px, calc(100% - 24px));
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--chat-control-radius);
+  background: var(--bg);
+  box-shadow: 0 8px 24px #0002;
+}
+.people-mention-menu p {
+  padding: 4px 8px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.people-mention-menu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: var(--radius-control);
+  text-align: left;
+  font-size: 13px;
+}
+.people-mention-menu button[aria-selected='true'],
+.people-mention-menu button:hover {
+  background: var(--selection);
+}
+.people-mention-menu .people-mention-name {
+  flex: 1;
+  min-width: 0;
+}
+.people-mention-menu small {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.people-mention-menu .avatar.pixel-avatar {
+  width: 20px;
+  height: 20px;
+}
+.people-add-bot-list {
+  display: grid;
+  gap: 4px;
+  min-width: min(440px, 80vw);
+}
+.people-candidate {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+.people-candidate-copy {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+.people-candidate strong {
+  font-size: 14px;
+  font-weight: 500;
+}
+.people-candidate small {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.people-candidate .avatar.pixel-avatar {
+  width: 30px;
+  height: 30px;
+}
+.people-candidate-actions {
+  display: flex;
+  gap: 6px;
+}
+@media (max-width: 700px) {
+  .people-chat .people-chat-heading {
+    gap: 8px;
+  }
+  .people-chat-empty .people-chat-faces .people-initial + .people-initial {
+    display: none;
+  }
+  .people-bot-chip-name {
+    display: none;
+  }
+  .people-bot-chip {
+    padding: 0 7px;
+  }
+  .people-add-bot {
+    padding: 0 8px;
+  }
+  }
+.people-conversation-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 8px;
+}
+.people-conversation-rows-caption {
+  padding: 8px 9px 4px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+/* Matches the bot section toggles so every collapsible sidebar header reads the same. */
+.people-conversation-rows-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 32px;
+  padding: 6px 9px;
+  border-radius: var(--radius-control);
+  text-align: left;
+}
+.people-conversation-rows-toggle:hover {
+  color: var(--text);
+  background: var(--selection);
+}
+.people-conversation-rows-toggle > svg {
+  flex-shrink: 0;
+}
+.people-conversation-rows-toggle .section-expanded {
+  transform: rotate(90deg);
+}
+.people-conversation-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+  padding: 7px 9px;
+  border-radius: var(--radius-control);
+  text-align: left;
+}
+.people-conversation-row:hover {
+  background: var(--bg-secondary);
+}
+.people-conversation-row.selected {
+  background: var(--selection);
+}
+.people-conversation-row .people-initial {
+  width: 30px;
+  height: 30px;
+  font-size: 11px;
+}
+.people-conversation-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.people-conversation-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  min-width: 0;
+}
+.people-conversation-preview {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-secondary);
+}
+.people-unread {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--text);
+}
+.multiplayer-count.people-count {
+  background: var(--text);
+  color: var(--bg);
+}
+
+/* One member stack for people and bots; light overlap keeps initials readable. */
+.people-header-faces {
+  align-items: center;
+}
+.people-header-faces > * + * {
+  margin-left: -6px;
+}
+.people-header-faces .people-initial,
+.people-bot-face {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+}
+.people-header-faces .people-initial + .people-initial {
+  margin-left: -6px;
+}
+.people-bot-face {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  padding: 0;
+  background: var(--bg-secondary);
+  cursor: pointer;
+}
+.people-bot-face:hover:not(:disabled) {
+  background: var(--selection);
+}
+.people-bot-face:disabled {
+  cursor: default;
+}
+.people-bot-face .avatar.pixel-avatar {
+  width: 20px;
+  height: 20px;
+}
+.people-bot-face.working::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+  background: var(--text);
+  animation: people-chip-pulse 1.4s ease-in-out infinite;
+}
+.people-chat .people-chat-heading > .people-add-bot {
+  flex-shrink: 0;
+}
+
+/* Group rows in the sidebar: two faces side by side in the same slot width as
+   a single face plus its gap, so names line up. Light overlap keeps initials whole. */
+.people-conversation-row .people-face-pair {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 48px;
+}
+.people-conversation-row .people-face-pair .people-initial {
+  width: 26px;
+  height: 26px;
+  font-size: 10px;
+}
+.people-conversation-row .people-face-pair .people-initial + .people-initial {
+  margin-left: -4px;
+}
+.people-conversation-row > .people-initial {
+  margin-right: 18px;
+}
+
+/* A bot in a row's face slot: same circle as a person, pixel avatar inside. */
+.people-bot-initial {
+  display: grid;
+  place-items: center;
+}
+.people-bot-initial .avatar.pixel-avatar {
+  width: 64%;
+  height: 64%;
+}

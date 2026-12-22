@@ -1,0 +1,73 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {testStore,testTenancy} from './helpers/model-database.ts';
+import {fixtureCatalog} from './helpers/model-catalog.ts';
+import {taskModel} from '../src/providers/configuration.ts';
+import {Lab} from '../src/lab.ts';
+import {botModelDisplay} from '../web/lib/bot-model.ts';
+import {RoutineService} from '../src/routines/service.ts';
+const base={provider:'openai',model:'gpt-6.1-sol'} as const;
+const high={...base,intensity:'high'} as const,low={...base,intensity:'low'} as const;
+const config={port:0,seconds:600,publicUrl:'https://example.test',bridgeSecret:'fixture'.repeat(8),agentConfigured:true};
+test('workspace intensity is snapshotted and worker negotiation prevents silently dropping it',async t=>{
+  const store=await testStore(t);store.defaultModel=base;
+  await store.updateModelSettings({selection:high,expectedRevision:0});
+  const lab=await Lab.open(store,config,{dispatch:async()=> 'fixture',terminate:async()=>{}});t.after(()=>lab.close());
+  const original=await lab.submit('scout','High intensity');await lab.pump('scout');
+  const task=await store.task(original.id),identity={attemptId:task.attemptId,executionId:'worker'};
+  await assert.rejects(lab.claimRun(task.id,{...identity,executionProfileVersion:1}),/model intensity/);
+  assert.equal((await store.task(task.id)).executionId,null);
+  await lab.claimRun(task.id,{...identity,modelSettingsVersion:2});
+  await store.updateModelSettings({selection:low,expectedRevision:1});
+  assert.deepEqual(taskModel(await store.task(task.id)),{...high,protocolVersion:1});
+  assert.deepEqual(taskModel(await store.createTask('maker','New default')),{...low,protocolVersion:1});
+  await store.updateBotProfile('maker',{name:'Maker',modelSelection:high});
+  assert.deepEqual(taskModel(await store.createTask('maker','Override')),{...high,protocolVersion:1});
+  await assert.rejects(store.saveTask({...task,modelConfiguration:{...low,protocolVersion:1}}),/immutable/);
+  const display=botModelDisplay({effectiveModel:low,modelSelection:null,tasks:[{...task,recovery:undefined,status:'running'}]});
+  assert.equal(display.differs,true);assert.equal(display.running?.intensity,'high');assert.equal(display.configured?.intensity,'low');
+});
+test('changing only intensity requires future routine review and preserves already-approved tasks',async t=>{
+  const store=await testStore(t);store.defaultModel=high;
+  const routines=new RoutineService(store),trusted=await routines.trusted('scout');
+  const task=await store.createTask('scout','Routine'),scheduled={...task,routine:{kind:'manual',configVersion:trusted.configVersion}};
+  await store.saveTask(scheduled);await store.updateModelSettings({selection:low,expectedRevision:0});
+  await routines.authorizeTask(scheduled);
+  assert.notEqual((await routines.trusted('scout')).configVersion,trusted.configVersion);
+});
+test('shared model settings reject unqualified intensity changes even on the same bot model',async t=>{
+  const store=await testStore(t);store.defaultModel=base;store.modelCatalog=fixtureCatalog(base,high);
+  await store.updateBotProfile('scout',{name:'Scout',modelSelection:high});
+  await assert.rejects(store.updateBotProfile('scout',{name:'Scout',modelSelection:low}),/not qualified/);
+  await assert.rejects(store.updateModelSettings({selection:low,expectedRevision:0}),/not qualified/);
+  assert.equal((await store.bot('scout')).modelSelection?.intensity,'high');
+  await store.updateBotProfile('scout',{name:'Scout',modelSelection:null});
+  assert.equal(taskModel(await store.createTask('scout','Default')).intensity,undefined);
+});
+test('workspace intensity persists without crossing tenant boundaries',async t=>{
+  const {A,B,a,tenancy}=await testTenancy(t);
+  await A.updateModelSettings({selection:high,expectedRevision:0});
+  assert.deepEqual((await A.modelSettings()).effective,high);assert.equal((await B.modelSettings()).effective.intensity,undefined);
+  await A.close();assert.deepEqual((await tenancy.scopedStore(a.workspaceId).modelSettings()).effective,high);
+});
+
+for(const unavailable of ['expired','removed'] as const)test(`${unavailable} qualification allows routine history and stop controls but blocks new work`,async t=>{
+  const store=await testStore(t);store.defaultModel=base;store.modelCatalog=fixtureCatalog(base);
+  const routines=new RoutineService(store);
+  const template={name:'Updates',prompt:'Summarize updates.',expression:'0 9 * * *',timeZone:'UTC'};
+  const created=await routines.operate('scout','create',template,{requestId:'create'});
+  assert.ok(created.routine);const id=created.routine.id;
+  const started=await routines.operate('scout','run',{id},{requestId:'run'});
+  assert.ok(started.occurrence?.taskId);
+  store.modelCatalog=unavailable==='removed'?{mode:'shared-v1',models:[]}:{...store.modelCatalog,models:store.modelCatalog.models.map(m=>({...m,qualifiedAt:new Date(Date.now()-31*86400000).toISOString()}))};
+  assert.equal((await routines.list('scout')).routines[0].occurrences.length,1);
+  assert.deepEqual(await routines.operate('scout','run',{id},{requestId:'run'}),started,'acknowledged work can replay its receipt after qualification expires');
+  assert.equal((await routines.operate('scout','pause',{id},{requestId:'pause'})).routine?.enabled,false);
+  for(const operation of ['run','resume','update'])await assert.rejects(routines.operate('scout',operation,{id},{requestId:`new-${operation}`}),/not qualified/);
+  await assert.rejects(routines.operate('scout','create',template,{requestId:'new-create'}),/not qualified/);
+  await assert.rejects(routines.operate('maker','delete',{id},{requestId:'foreign-delete'}),/not found/);
+  await routines.operate('scout','delete',{id},{requestId:'delete'});
+  assert.deepEqual(await routines.operate('scout','delete',{id},{requestId:'delete'}),await routines.operate('scout','delete',{id},{requestId:'delete'}));
+  assert.equal((await routines.list('scout')).routines.length,0);
+  assert.equal((await store.tasks('scout')).length,1,'no new task is created');
+});

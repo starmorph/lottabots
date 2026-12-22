@@ -1,0 +1,35 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHmac} from 'node:crypto';
+import {testTenancy} from './helpers/model-database.ts';
+import {issueTeamKey,teamIdentity} from '../src/identity/team-key.ts';
+import {createApp} from '../src/server.ts';
+import {listen} from '../src/hosted.ts';
+import {isRecord} from '../shared/contracts/validation.ts';
+import type {RuntimeHandle} from '../src/runtime-types.ts';
+
+const origin='https://bots.example',config={signingSecret:'fixture-signing-secret',appId:'A123',teamId:'T123',botUserId:'U999',botToken:'xoxb-fixture-token'};
+test('Slack public challenge works with execution disabled; personal settings require authenticated same-origin requests',async t=>{
+ let app:RuntimeHandle|undefined;t.after(()=>app?.close());
+ const f=await testTenancy(t,{legacyStarters:false});
+ app=await createApp({multiUser:true,teamKeys:true,appUrl:origin,publicUrl:origin,bridgeSecret:'b'.repeat(40),seconds:600,executionEnabled:false,agentConfigured:false,port:0,slack:config},{dispatch:async()=>{throw new Error('Must not execute')},terminate:async()=>{}},f.tenancy);
+ const base=`http://127.0.0.1:${await listen(app.server,0)}`;
+ const raw=JSON.stringify({type:'url_verification',challenge:'signed-hello'}),at=String(Math.floor(Date.now()/1000));
+ const headers={'content-type':'application/json','x-slack-request-timestamp':at,'x-slack-signature':`v0=${createHmac('sha256',config.signingSecret).update(`v0:${at}:${raw}`).digest('hex')}`};
+ const challenge=await fetch(base+'/workspaces/hooks/slack',{method:'POST',headers,body:raw});
+ assert.equal(challenge.status,200);assert.deepEqual(await challenge.json(),{challenge:'signed-hello'});
+ assert.equal((await fetch(base+'/workspaces/hooks/slack',{method:'POST',headers,body:raw+' '})).status,400);
+ assert.equal((await fetch(base+'/api/slack')).status,401);
+ const password=issueTeamKey(), identity=teamIdentity(password);
+ await f.admin.query(`UPDATE ${f.schema}.tenant_identities SET issuer=$1,subject=$2 WHERE user_id=$3`,[identity.issuer,identity.subject,f.a.userId]);
+ const login=await fetch(base+'/login',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({password})});
+ assert.equal(login.status,200);const cookie=login.headers.get('set-cookie')?.split(';')[0];assert.ok(cookie);
+ const settings=await fetch(base+'/api/slack',{headers:{Cookie:cookie}});
+ assert.equal(settings.status,200);const value:unknown=await settings.json();assert.ok(isRecord(value));assert.equal(value.configured,true);assert.equal(value.linked,null);
+ assert.doesNotMatch(JSON.stringify(value),/fixture-token|fixture-signing-secret/);
+ assert.equal((await fetch(base+'/api/slack/link',{method:'POST',headers:{Cookie:cookie,Origin:'https://elsewhere.test','Content-Type':'application/json'},body:'{}'})).status,403);
+ const proof=encodeURIComponent(JSON.stringify([f.b.userId,f.b.workspaceId,f.b.authorizationVersion]));
+ assert.equal((await fetch(base+'/api/slack',{headers:{Cookie:cookie,'X-Render-Bots-Session':proof}})).status,401);
+ assert.equal((await fetch(base+'/api/slack',{headers:{Cookie:'invalid'}})).status,401);
+ assert.equal((await f.A.tasks()).length,0);
+});

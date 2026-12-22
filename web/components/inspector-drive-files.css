@@ -1,0 +1,251 @@
+.drive-files {
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text);
+}
+.drive-loading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  animation: drive-loading-appear 0s 180ms backwards;
+}
+@keyframes drive-loading-appear {
+  from {
+    opacity: 0;
+  }
+}
+.drive-location {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.5rem 0;
+  font-size: 13px;
+  font-weight: 550;
+}
+.drive-location span,
+.drive-entry-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.drive-search {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.6rem 0;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  border-radius: 7px;
+  padding: 3px 3px 3px 9px;
+  color: var(--text-secondary);
+}
+.drive-search:focus-within {
+  outline: 2px solid var(--link);
+  outline-offset: 1px;
+}
+.drive-search input {
+  flex: 1;
+  min-width: 0;
+  width: 0;
+  outline: none;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  padding: 0.25rem 0;
+}
+.drive-search input::-webkit-search-cancel-button {
+  display: none;
+}
+.drive-search .drive-submit,
+.drive-files nav button {
+  background: var(--bg-secondary);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font-size: 0.76rem;
+  font-weight: 550;
+  padding: 0.28rem 0.52rem;
+}
+.drive-submit:disabled {
+  visibility: hidden;
+}
+.drive-clear {
+  display: grid;
+  place-items: center;
+}
+.drive-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.45rem 0 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.drive-list li + li {
+  border-top: 1px solid var(--border);
+}
+.drive-files .drive-entry {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  min-height: 36px;
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+  font-size: 13px;
+}
+.drive-entry svg {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+}
+.drive-entry svg:last-child {
+  margin-left: auto;
+  color: var(--text-faint);
+}
+.drive-entry-label small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.drive-entry:hover,
+.drive-entry:focus-visible {
+  background: var(--bg-secondary);
+}
+.drive-entry:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: -2px;
+}
+.drive-files nav {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+.drive-file-card {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.drive-file-card h4 {
+  margin: 0;
+  padding: 11px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.drive-file-body {
+  padding: 12px;
+  background: var(--bg-secondary);
+  border-block: 1px solid var(--border);
+}
+.drive-image-preview {
+  display: block;
+  margin: auto;
+  max-width: 100%;
+  max-height: 22rem;
+  object-fit: contain;
+}
+.drive-preview {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 22rem;
+  overflow: auto;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.drive-file-card footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px 7px 12px;
+}
+.drive-file-card footer > span {
+  font-size: 0.7rem;
+  font-weight: 550;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+.drive-file-card .drive-attach {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 6px;
+  color: var(--bg);
+  background: var(--text);
+  font-size: 0.78rem;
+  font-weight: 550;
+}
+.drive-attach:hover:not(:disabled) {
+  background: var(--text-secondary);
+}
+.drive-attach:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  .drive-file-card .drive-attach {
+    min-height: 40px;
+  }
+}
+.drive-files .drive-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 2px;
+}
+.drive-heading h3 {
+  min-width: 0;
+}
+.drive-heading h3 svg {
+  flex: none;
+}
+.drive-heading h3 span {
+  font: inherit;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: inherit;
+}
+.drive-heading .drive-action {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  background: transparent;
+}
+.drive-heading .drive-action:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--bg-secondary);
+}
+.drive-heading .drive-action:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: -2px;
+}
+@media (pointer: coarse) {
+  .drive-heading .drive-action {
+    width: 40px;
+    height: 40px;
+  }
+}

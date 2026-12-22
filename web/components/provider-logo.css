@@ -1,0 +1,9 @@
+.provider-logo{display:inline-block;flex:none;width:18px;height:18px;background:var(--text);mask-repeat:no-repeat;mask-position:center;mask-size:contain}
+.provider-logo-openai{mask-image:url('/assets/providers/openai.svg')}
+.provider-logo-anthropic{mask-image:url('/assets/providers/anthropic.svg')}
+.provider-logo-claude{mask-image:url('/assets/providers/claude.svg')}
+
+.provider-logo-openrouter{background:transparent url('/assets/providers/openrouter-ink.svg') center/contain no-repeat}
+.dark .provider-logo-openrouter{background-image:url('/assets/providers/openrouter-cloud.svg')}
+
+.provider-logo-gemini{mask-image:url('/assets/providers/gemini.svg')}

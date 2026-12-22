@@ -1,0 +1,9 @@
+/* Plugins in Bot settings: the same flat rows as Settings → Connections. */
+.ap-picker{display:flex;flex-direction:column;gap:16px}
+.ap-list{display:flex;flex-direction:column;min-width:0}
+.ap-item{display:flex;flex-direction:column;gap:8px;min-width:0;border-bottom:1px solid var(--border)}
+.ap-item:last-child{border-bottom:0}
+.ap-item>.list-row{border-bottom:0}
+.ap-item>.select-field,.ap-item>.error{margin:0 0 10px 44px}
+.ap-item .cn-mark{width:32px;height:32px;border-radius:var(--radius-control)}
+@media(max-width:600px){.ap-item>.list-row:has(.choice-group)>.list-row-end{padding-left:44px}.ap-item>.select-field,.ap-item>.error{margin-left:0}}

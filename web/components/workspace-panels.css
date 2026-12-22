@@ -1,0 +1,59 @@
+/* One sizing model for both rails; keep at least 360px for the conversation. */
+.workspace-frame{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+.workspace-frame>.app-shell{flex:1;min-height:0;height:auto}
+.workspace-notice{display:flex;align-items:center;justify-content:center;gap:12px;flex-shrink:0;min-height:36px;padding:4px 12px 4px 24px;border-bottom:1px solid color-mix(in srgb,#d99a38 30%,var(--border));background:color-mix(in srgb,#d99a38 14%,var(--bg));color:var(--text);font-size:12px;line-height:1.4}
+.workspace-notice>span{flex:1;min-width:0;text-align:center;overflow-wrap:anywhere}
+.workspace-notice>.icon-button{flex-shrink:0;width:28px;height:28px;min-height:28px;color:inherit}
+.workspace-notice>.icon-button:hover{background:color-mix(in srgb,#d99a38 20%,transparent)}
+@media(max-width:700px){.workspace-notice{padding:4px 8px 4px 12px}.workspace-notice>.icon-button{width:36px;height:36px;min-height:36px}}
+.app-shell:has(>.bot-main){display:flex;grid-template-columns:none}
+.app-shell>.roster{position:relative;container-type:inline-size;flex:0 0 var(--roster-width,268px);width:var(--roster-width,268px);overflow:visible}
+.app-shell.roster-compact>.roster{flex-basis:72px;width:72px}
+.roster-compact>.roster .roster-heading{justify-content:center;padding-inline:8px}
+.roster-compact>.roster .brand-lockup,.roster-compact>.roster .roster-header-actions>.icon-button:not(.desktop-sidebar-toggle){display:none}
+.app-shell>.bot-main{flex:1;min-width:0}
+.app-shell>.inspector-dock{position:relative;flex:0 0 var(--inspector-width,280px);width:var(--inspector-width,280px)}
+.panel-resizer{position:absolute;top:52px;bottom:0;width:9px;z-index:8;cursor:col-resize;touch-action:none;outline-offset:-3px}
+.panel-resizer.left{right:-5px}.panel-resizer.right{left:-5px}
+.panel-resizer::after{content:'';position:absolute;inset:0 3px;border-radius:2px;background:transparent}
+.panel-resizer:hover::after,.panel-resizer:focus-visible::after,.resizing-panels .panel-resizer:active::after{background:var(--accent)}
+.resizing-panels,.resizing-panels *{cursor:col-resize!important;user-select:none!important}
+.roster-heading{gap:8px;padding:10px 12px;min-height:58px;height:58px}
+.roster-heading .brand-lockup{gap:4px;font-size:15px}.roster-heading .brand-lockup img{width:22px;height:22px}
+.roster-header-actions{display:flex;gap:3px;flex-shrink:0}
+.roster-header-actions .icon-button,.roster-header-actions .round-action{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:var(--radius-control);border:0;background:transparent;color:var(--text-secondary);flex-shrink:0}
+.roster-header-actions button:hover{background:var(--border);color:var(--text)}
+.roster-header-actions button[aria-expanded=true]:not(.desktop-sidebar-toggle){color:var(--text)}
+.roster-search{margin:0 12px 10px;padding:0 9px;min-height:36px;border:0;background:var(--bg);border-radius:var(--radius-control);flex-shrink:0}
+.roster-search .icon-button{width:24px;height:28px;flex-shrink:0}.roster-search input{width:0;flex:1;min-width:0}
+.mobile-roster-toolbar{display:flex;justify-content:flex-end;margin-bottom:12px}
+.mobile-roster-search{margin-inline:0}
+.bot-heading .bot-title{min-width:0;max-width:calc(100% - 144px)}.bot-title h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bot-heading>div:first-child{min-width:0}
+@media(max-width:700px){.app-shell>.roster,.desktop-sidebar-toggle{display:none}.roster-header-actions .icon-button{width:40px;height:40px}.mobile-roster-search input{font-size:16px}.panel-resizer{display:none}}
+
+/* The bot rail keeps its toggle visible in both sizes. */
+.inspector-dock-heading .sidebar-round,.bot-heading .sidebar-reopen,.modal:has(.bot-inspector)>div:first-child>.icon-button{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;min-height:32px;padding:0;border:0;border-radius:var(--radius-control);background:var(--bg-secondary);color:var(--text-secondary);flex-shrink:0}
+.inspector-dock-heading .sidebar-round:hover,.bot-heading .sidebar-reopen:hover,.modal:has(.bot-inspector)>div:first-child>.icon-button:hover{background:var(--selection);color:var(--text)}
+@container(max-width:260px){.roster-heading .brand-lockup{font-size:14px}.roster-heading .brand-lockup img{display:none}}
+@media(max-width:700px){.bot-heading .desktop-sidebar-toggle{display:none}.bot-heading .sidebar-reopen,.modal:has(.bot-inspector)>div:first-child>.icon-button{width:36px;height:36px;min-height:36px}.roster-header-actions .desktop-sidebar-toggle{display:none}}
+
+.roster>.roster-footer{margin-top:auto}
+
+/* The details panel slides closed; the bot rail contracts to its avatars. */
+.app-shell>.roster,.app-shell>.inspector-dock{transition:margin-left 240ms cubic-bezier(.22,1,.36,1),margin-right 240ms cubic-bezier(.22,1,.36,1),opacity 160ms ease,visibility 0s linear}
+.app-shell:not(.has-inspector)>.inspector-dock{margin-right:calc(-1 * var(--inspector-width,280px));opacity:0;visibility:hidden;pointer-events:none}
+.app-shell:not(.has-inspector)>.inspector-dock{transition-delay:0s,0s,0s,240ms}
+.sidebar-round,.desktop-sidebar-toggle,.sidebar-reopen{transition:background-color 120ms ease,transform 120ms ease}
+.sidebar-round:active,.desktop-sidebar-toggle:active,.sidebar-reopen:active{transform:scale(.92)}
+/* Resizing follows the pointer directly, without toggle easing. */
+.resizing-panels .app-shell>.roster,.resizing-panels .app-shell>.inspector-dock{transition:none}
+@media(prefers-reduced-motion:reduce){
+ .app-shell>.roster,.app-shell>.inspector-dock,.sidebar-round,.desktop-sidebar-toggle,.sidebar-reopen{transition:none!important}
+ .sidebar-round:active,.desktop-sidebar-toggle:active,.sidebar-reopen:active{transform:none}
+}
+
+/* Keep the essential actions reachable below the collapsed avatar rail. */
+.roster>.roster-footer-compact{flex-shrink:0;justify-content:center;margin-inline:8px;padding:8px 0 12px}
+.roster-footer-compact .account-actions{flex-direction:column;gap:8px}
+.roster-footer-compact .account-actions .icon-button{width:40px;height:40px;flex-shrink:0}

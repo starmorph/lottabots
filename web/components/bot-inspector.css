@@ -1,0 +1,304 @@
+/* Option A: one quiet header, a compact model row, and a shared schedule card. */
+.inspector-dock > .inspector-dock-heading {
+  min-height: 76px;
+  padding: 20px 16px 12px;
+  gap: 4px;
+}
+.inspector-dock > .inspector-dock-content {
+  padding: 0 16px 20px;
+}
+.inspector-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+.inspector-profile .avatar-edit-button {
+  padding: 0;
+  border-radius: var(--radius-control);
+  flex-shrink: 0;
+}
+.inspector-profile .avatar.pixel-avatar {
+  width: 36px;
+  height: 36px;
+}
+.inspector-dock .inspector-dock-heading .inspector-profile {
+  flex-direction: row;
+  gap: 10px;
+  padding: 0;
+}
+.inspector-dock .inspector-dock-heading .inspector-profile .avatar.pixel-avatar {
+  width: 36px;
+  height: 36px;
+}
+.inspector-profile h2,
+.inspector-dock-heading .inspector-profile h2 {
+  font: 18px/24px var(--font-brand);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.inspector-dock-heading > .icon-button,
+.inspector-mobile-heading > .icon-button {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-control);
+  color: var(--text-secondary);
+  background: transparent;
+  flex-shrink: 0;
+}
+.inspector-tabs {
+  display: flex;
+  gap: 22px;
+  margin: 0 0 20px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+}
+.inspector-tabs button {
+  padding: 8px 0 11px;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--text-secondary);
+}
+.inspector-tabs button.active {
+  border-bottom-color: var(--text);
+  color: var(--text);
+}
+.inspector-tabs button:hover {
+  color: var(--text);
+}
+.bot-inspector .bot-model {
+  padding: 8px 0;
+  margin-bottom: 14px;
+  border-radius: var(--radius-control);
+  background: transparent;
+  gap: 5px;
+}
+.bot-inspector .bot-model:hover {
+  background: var(--bg-secondary);
+}
+.bot-inspector .bot-model-main {
+  gap: 8px;
+}
+.bot-inspector .bot-model-main > .provider-logo {
+  width: 15px;
+  height: 15px;
+}
+.bot-inspector .bot-model-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3px 6px;
+}
+.bot-inspector .bot-model-id {
+  font-size: 12px;
+  line-height: 18px;
+}
+.bot-inspector .bot-model-origin {
+  font-size: 10px;
+  border: 1px solid var(--border);
+  padding: 1px 5px;
+  border-radius: var(--radius-control);
+  max-width: 90px;
+}
+.bot-inspector .bot-model-copy > .bot-model-source:not(.bot-model-origin) {
+  grid-column: 1/-1;
+  font-size: 10px;
+}
+.bot-inspector .bot-model > .bot-model-source {
+  font-size: 10px;
+}
+.bot-inspector .computer-preview {
+  margin: 18px 0 22px;
+  padding: 10px;
+  border-radius: var(--radius-surface);
+  background: transparent;
+  border: 1px solid var(--border);
+  gap: 10px;
+  font-size: 13px;
+}
+.bot-inspector .computer-thumbnail {
+  width: 96px;
+  height: 60px;
+  border-radius: var(--radius-control);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.bot-inspector .computer-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.bot-inspector .computer-preview:hover {
+  background: var(--bg-secondary);
+}
+.inspector-section-heading {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  margin: 22px 0 10px;
+}
+.bot-inspector .recent-activity > .debug-traces {
+  margin-top: 12px;
+}
+.bot-inspector .debug-traces > summary {
+  font-size: 11px;
+}
+.inspector-library {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.inspector-library > .shelf {
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.inspector-library-heading,
+.inspector-library-heading h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.inspector-library-heading {
+  margin-bottom: 10px;
+  justify-content: space-between;
+}
+.inspector-library-heading h3 {
+  margin: 0;
+}
+.inspector-library-heading span {
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+.inspector-library .artifact-card {
+  border: 0;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-surface);
+  padding: 10px;
+  min-width: 0;
+}
+.inspector-library .artifact-card > span {
+  flex: 1;
+}
+.inspector-library .artifact-card > svg {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+}
+.inspector-library .bot-notes {
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.inspector-library .notes-heading h3 {
+  font-size: 12px;
+}
+.inspector-library .saved-note {
+  border-color: color-mix(in srgb, var(--border) 65%, transparent);
+}
+.inspector-skills {
+  margin: 0;
+}
+.inspector-skills > .inspector-library-heading {
+  min-height: 36px;
+  margin-bottom: 0;
+  cursor: pointer;
+  list-style: none;
+}
+.inspector-skills > summary::-webkit-details-marker {
+  display: none;
+}
+.inspector-skills > summary:hover {
+  color: var(--text-secondary);
+}
+.inspector-skills[open] > summary {
+  margin-bottom: 10px;
+}
+.skills-disclosure {
+  flex-shrink: 0;
+  color: var(--text-faint);
+}
+.inspector-skills[open] > summary > .skills-disclosure {
+  transform: rotate(180deg);
+}
+.bot-inspector-modal {
+  width: min(440px, calc(100vw - 24px));
+}
+.modal.bot-inspector-modal > div:first-child {
+  padding: 20px 16px 12px;
+  border-bottom: 0;
+  align-items: center;
+  gap: 4px;
+}
+.bot-inspector-modal .modal-title-group {
+  flex: 1;
+  min-width: 0;
+}
+.bot-inspector-modal .modal-title-group > div:last-child {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.inspector-mobile-heading {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  width: 100%;
+}
+.modal.bot-inspector-modal > div:nth-child(2) {
+  padding: 0 16px 20px;
+}
+@media (max-width: 700px) {
+  .inspector-tabs button {
+    min-height: 40px;
+  }
+  .inspector-mobile-heading > .icon-button {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+.inspector-library .bot-secret-cards {
+  max-height: none;
+  overflow: visible;
+  margin: 0;
+}
+.inspector-library .saved-secrets-list {
+  max-height: none;
+  overflow: visible;
+}
+.inspector-library .secret-manager-heading {
+  padding: 10px;
+}
+.inspector-library .secret-manager-toggle {
+  gap: 5px;
+  font-size: 12px;
+}
+.inspector-library .secret-manager-toggle span {
+  font-size: 10px;
+}
+.inspector-library .saved-secrets {
+  border-radius: var(--radius-surface);
+}
+.inspector-library .saved-secrets-list {
+  padding-inline: 10px;
+}
+.inspector-library .secret-card-actions button {
+  font-size: 11px;
+}
+.inspector-library .vault-item-heading strong {
+  font-size: 12px;
+}
+.inspector-library .secret-access {
+  font-size: 11px;
+}

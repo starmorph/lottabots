@@ -1,0 +1,36 @@
+name: Template checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci --include=dev
+      - run: npm audit
+      - name: Validate render.yaml against Render's public schema
+        run: node scripts/validate-blueprint.ts
+      - name: Check types, lint, formatting, build and tests
+        env:
+          PG_BIN: /usr/lib/postgresql/16/bin
+          TEST_CONCURRENCY: '4'
+        run: npm run check

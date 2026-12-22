@@ -1,0 +1,33 @@
+.routines-section{margin:16px 0;border-top:1px solid var(--border);padding-top:12px;min-width:0;font-size:12px;line-height:1.4}
+.reminder-message{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.45}.reminder-help{margin-bottom:8px}
+.routines-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.routines-heading h3{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:500}
+.routines-count{font-size:11px;font-weight:400;color:var(--text-faint)}
+.routines-icon{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:28px;height:28px;border-radius:var(--radius-control);color:var(--text-secondary)}
+.routines-icon:hover:not(:disabled){background:var(--selection)}
+.routines-copy{font-size:12px;line-height:1.45;color:var(--text-secondary)}
+.routines-setup{margin:0 0 10px;padding:9px 10px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:var(--radius-surface);color:var(--text-secondary);font-size:11px;line-height:1.45}
+.routine-list{display:flex;flex-direction:column;gap:8px}
+.routine-card{padding:11px 10px 8px;border:1px solid var(--border);border-radius:var(--radius-surface);background:var(--bg-secondary);min-width:0}
+.routine-title{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:5px}
+.routine-title h4{font-size:13px;line-height:18px;font-weight:500;overflow-wrap:anywhere}
+.routine-enabled{flex-shrink:0;font-size:10px;line-height:18px;color:var(--text-faint)}.routine-enabled.is-enabled{color:var(--text-secondary)}
+.routine-schedule{font-size:12px;line-height:18px}.routine-zone{font-size:10px;color:var(--text-faint);overflow-wrap:anywhere}
+.routine-next{margin-top:6px;font-size:11px;color:var(--text-secondary)}
+.routine-latest{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-top:6px;font-size:10px;color:var(--text-faint)}
+.routine-card [data-status=failed],.routine-card [data-status=interrupted]{color:var(--error)}
+.routine-card [data-status=running],.routine-card [data-status=queued]{color:var(--text)}
+.routine-details{margin-top:7px;min-width:0}
+.routine-details summary{display:flex;align-items:center;justify-content:space-between;gap:6px;list-style:none;padding:5px 0;font-size:11px;color:var(--text-secondary);cursor:pointer}
+.routine-details summary::-webkit-details-marker{display:none}.routine-details[open] summary>svg{transform:rotate(180deg)}
+.routine-prompt{margin:4px 0 8px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text-secondary);font-size:11px;line-height:1.45;max-height:180px;overflow:auto}
+.routine-expression{font-size:10px;color:var(--text-faint);margin-bottom:8px}.routine-expression code{font-family:var(--font-mono);overflow-wrap:anywhere}
+.routine-history{list-style:none;padding:0;margin:0;max-height:220px;overflow:auto;scrollbar-width:thin}
+.routine-history li{padding:7px 0;border-top:1px solid var(--border);font-size:10px}.routine-history li>div{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.routine-history time,.routine-history p{color:var(--text-faint)}.routine-history p{margin-top:3px;overflow-wrap:anywhere}
+.routine-actions{display:flex;align-items:center;gap:4px;margin-top:6px;border-top:1px solid var(--border);padding-top:6px}
+.routine-actions button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:28px;padding:4px 6px;border-radius:var(--radius-control);font-size:11px;color:var(--text-secondary)}
+.routine-actions button:hover:not(:disabled){background:var(--selection);color:var(--text)}.routine-actions .routine-delete{margin-left:auto;width:28px;padding:0}
+.routines-error{font-size:11px;line-height:1.45;color:var(--error);margin:6px 0}.routines-error button{text-decoration:underline;text-underline-offset:2px}
+.routine-notice{font-size:10px;color:var(--text-secondary);margin-top:6px}
+.routine-delete-confirm{border-top:1px solid var(--border);margin-top:8px;padding-top:8px;font-size:11px}.routine-delete-confirm>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.routine-delete-confirm button{padding:5px 7px;border:1px solid var(--border);border-radius:var(--radius-control)}.routine-delete-confirm button:last-child{color:var(--error)}
+@media(pointer:coarse){.routines-icon{width:36px;height:36px}.routine-actions button,.routine-delete-confirm button,.routine-details summary{min-height:36px}}

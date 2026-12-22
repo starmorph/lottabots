@@ -1,0 +1,118 @@
+.team-layout.login-layout {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  padding-block: 32px 64px;
+  gap: clamp(20px, 7vw, 80px);
+}
+.team-layout .login-intro > p,
+.team-card small,
+.team-links p,
+.team-link small {
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+.team-progress,
+.team-links,
+.team-card.login-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.team-progress li,
+.team-confirm,
+.team-copy,
+.team-link,
+.team-links form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.team-progress li {
+  color: var(--text-secondary);
+}
+.team-progress span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  font: 13px var(--font-mono);
+}
+.team-progress [aria-current] {
+  color: var(--text);
+  font-weight: 550;
+}
+.team-progress [aria-current] span {
+  background: var(--accent);
+  color: white;
+  border-color: transparent;
+}
+.team-card p,
+.team-card details,
+.team-links {
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.team-card details p {
+  margin-block: 10px;
+}
+.team-card summary {
+  cursor: pointer;
+  color: var(--link);
+}
+.team-card.login-card p.error {
+  color: var(--error);
+}
+.team-confirm input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+.team-copy,
+.team-links form {
+  flex-wrap: wrap;
+}
+.team-copy input {
+  font: 13px var(--font-mono);
+  width: 0;
+  flex: 1;
+}
+.team-copy small {
+  width: 100%;
+}
+.team-links form {
+  align-items: flex-end;
+}
+.team-links .field {
+  flex: 1;
+  min-width: 140px;
+}
+.team-link {
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+.team-link small {
+  display: block;
+}
+@media (max-width: 700px) {
+  .team-layout.login-layout {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 12px 32px;
+  }
+  .team-layout .login-intro {
+    gap: 12px;
+  }
+  .team-layout .login-intro h1 {
+    font-size: 30px;
+  }
+  .team-progress,
+  .team-layout .login-companions {
+    display: none;
+  }
+  .team-layout .login-card {
+    padding: 20px;
+  }
+}

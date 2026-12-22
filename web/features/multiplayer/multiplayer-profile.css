@@ -1,0 +1,170 @@
+.bot-profile-page {
+  width: 100%;
+  margin: 0;
+  gap: 20px;
+}
+.bot-profile-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.bot-profile-header > .multiplayer-identity {
+  flex: 1;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.bot-profile-header .multiplayer-identity > span:nth-child(2) {
+  flex-basis: 180px;
+}
+.bot-profile-header .multiplayer-identity strong {
+  font-family: var(--font-brand);
+  font-size: 23px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.bot-profile-header .multiplayer-identity small {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.bot-profile-header .multiplayer-identity .bot-model-badge {
+  max-width: 170px;
+}
+.bot-profile-page > .bot-profile-description {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+.bot-profile-menu {
+  position: relative;
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+.bot-profile-menu > summary {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-control);
+  list-style: none;
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+.bot-profile-menu > summary::-webkit-details-marker {
+  display: none;
+}
+.bot-profile-menu > summary:hover,
+.bot-profile-menu[open] > summary {
+  background: var(--bg-secondary);
+}
+.bot-profile-menu > div {
+  position: absolute;
+  right: 0;
+  top: 42px;
+  z-index: 5;
+  width: 230px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-surface);
+  background: var(--bg);
+  box-shadow: 0 6px 24px #0001;
+}
+.bot-profile-menu p {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.bot-profile-visibility {
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.bot-profile-visibility summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  cursor: pointer;
+}
+.bot-profile-visibility summary::-webkit-details-marker {
+  display: none;
+}
+.bot-profile-visibility svg {
+  flex-shrink: 0;
+}
+.bot-profile-visibility-more {
+  margin-left: auto;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  flex-shrink: 0;
+}
+.bot-profile-visibility > p {
+  padding: 10px 0 0 23px;
+  max-width: 620px;
+}
+.bot-profile-primary-actions:empty {
+  display: none;
+}
+.bot-profile-conversations,
+.bot-profile-request {
+  border-top: 1px solid var(--border);
+  padding-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.bot-profile-page h3 {
+  font-size: 14px;
+  font-weight: 500;
+}
+.bot-profile-conversations .multiplayer-thread-row {
+  padding-inline: 0;
+}
+.bot-profile-conversations .multiplayer-thread-copy strong {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.bot-profile-history > summary {
+  font-size: 12px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding-block: 8px;
+}
+.bot-profile-request {
+  gap: 14px;
+}
+.bot-profile-request h3 {
+  margin-bottom: 5px;
+}
+.bot-profile-request > .button {
+  align-self: flex-start;
+}
+.bot-profile-page .multiplayer-compose {
+  gap: 16px;
+}
+.bot-profile-page .multiplayer-compose textarea {
+  min-width: 0;
+  width: 100%;
+  resize: vertical;
+}
+@media (max-width: 700px) {
+  .bot-profile-page {
+    margin-top: 0;
+  }
+  .bot-profile-header {
+    gap: 8px;
+  }
+  .bot-profile-header .multiplayer-identity > span:nth-child(2) {
+    flex-basis: 130px;
+  }
+  .bot-profile-header .multiplayer-identity strong {
+    font-size: 21px;
+  }
+  .bot-profile-page .multiplayer-compose {
+    padding: 16px;
+  }
+}

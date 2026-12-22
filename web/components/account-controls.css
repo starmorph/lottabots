@@ -1,0 +1,12 @@
+.account-label > .people-initial {
+  width: 28px;
+  height: 28px;
+  font-size: 10px;
+}
+.roster-footer-compact .account-label {
+  justify-content: center;
+  padding: 4px 0 12px;
+}
+.roster > .roster-footer-compact {
+  flex-direction: column;
+}
